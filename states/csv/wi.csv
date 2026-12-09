@@ -1,0 +1,18 @@
+jurisdiction,family,citing_citation,target_citation,label,destination,evidence_quote,official_url,verification,recheck,checked_on
+WI,state_statute,Wis. Stat. § 20.835,Wis. Stat. § 77.705,repealed,,,https://docs.legis.wisconsin.gov/document/statutes/77.pdf,official_index,blind_confirmed,2026-12-09
+WI,state_statute,Wis. Stat. § 46.271,Wis. Stat. § 46.27,repealed,,2019 Wis. Act 9 repealed s. 46.27.,https://docs.legis.wisconsin.gov/document/statutes/46.pdf,official_page,blind_confirmed,2026-12-09
+WI,state_statute,Wis. Stat. § 69.01,Wis. Stat. § 441.16,absent,,,https://docs.legis.wisconsin.gov/document/statutes/441.pdf,official_index,blind_confirmed,2026-12-09
+WI,state_statute,Wis. Stat. § 71.07,Wis. Stat. § 238.395,absent,,,https://docs.legis.wisconsin.gov/document/statutes/238.pdf,official_index,single_pass,2026-12-09
+WI,state_statute,Wis. Stat. § 71.28,Wis. Stat. § 238.365,absent,,,https://docs.legis.wisconsin.gov/document/statutes/238.pdf,official_index,single_pass,2026-12-09
+WI,state_statute,Wis. Stat. § 71.47,Wis. Stat. § 238.398,absent,,,https://docs.legis.wisconsin.gov/document/statutes/238.pdf,official_index,single_pass,2026-12-09
+WI,state_statute,Wis. Stat. § 73.03,Wis. Stat. § 238.368,absent,,,https://docs.legis.wisconsin.gov/document/statutes/238.pdf,official_index,single_pass,2026-12-09
+WI,state_statute,Wis. Stat. § 76.636,Wis. Stat. § 238.385,absent,,,https://docs.legis.wisconsin.gov/document/statutes/238.pdf,official_index,single_pass,2026-12-09
+WI,state_statute,Wis. Stat. § 973.123,Wis. Stat. § 940.19,absent,,,https://docs.legis.wisconsin.gov/document/statutes/940.pdf,official_index,blind_confirmed,2026-12-09
+WI,state_statute,Wis. Stat. § 973.123,Wis. Stat. § 940.195,absent,,,https://docs.legis.wisconsin.gov/document/statutes/940.pdf,official_index,blind_confirmed,2026-12-09
+WI,state_statute,Wis. Stat. § 973.123,Wis. Stat. § 940.198,absent,,,https://docs.legis.wisconsin.gov/document/statutes/940.pdf,official_index,blind_confirmed,2026-12-09
+WI,state_statute,Wis. Stat. § 973.123,Wis. Stat. § 940.20,absent,,,https://docs.legis.wisconsin.gov/document/statutes/940.pdf,official_index,blind_confirmed,2026-12-09
+WI,state_statute,Wis. Stat. § 973.123,Wis. Stat. § 940.201,absent,,,https://docs.legis.wisconsin.gov/document/statutes/940.pdf,official_index,blind_confirmed,2026-12-09
+WI,state_statute,Wis. Stat. § 973.123,Wis. Stat. § 940.203,absent,,,https://docs.legis.wisconsin.gov/document/statutes/940.pdf,official_index,blind_confirmed,2026-12-09
+WI,state_statute,Wis. Stat. § 973.123,Wis. Stat. § 940.204,absent,,,https://docs.legis.wisconsin.gov/document/statutes/940.pdf,official_index,blind_confirmed,2026-12-09
+WI,state_to_usc,Wis. Stat. § 5.081,42 U.S.C. 1973,moved,52 U.S.C. 10301,"OLRC release 119-154 XML 42|1973: § 1973. Transferred Editorial Notes Codification Section 1973 was editorially reclassified as section 10301 of Title 52 , Voting and Elections.",https://docs.legis.wisconsin.gov/document/statutes/5.081,official_page,blind_confirmed,2026-12-09
+WI,state_to_usc,Wis. Stat. § 71.28,29 U.S.C. 2801,repealed,,"OLRC release 119-154 XML 29|2801: § 2801. Repealed. Pub. L. 113-128, title V, § 511(a) , July 22, 2014 , 128 Stat. 1705 Section, Pub. L. 105-220, title I, § 101 , Aug. 7, 1998 , 112 Stat. 939 ; Pub. L. 105-244, title I, § 102(d)(1) ,",https://docs.legis.wisconsin.gov/document/statutes/71.28,official_page,blind_confirmed,2026-12-09

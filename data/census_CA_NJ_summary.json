@@ -1,0 +1,38 @@
+{
+ "checked_on": "2026-12-09",
+ "NJ": {
+  "sections": 55743,
+  "refs": 25406,
+  "live": 24536,
+  "live_subsection_letter": 116,
+  "repealed": 510,
+  "absent": 69,
+  "toc_not_in_text_unscored": 13,
+  "chapter_absent_unscored": 162,
+  "unique_dead_targets": 467,
+  "sample_precision": "29/30",
+  "source": "pub.njleg.gov STATUTES-TEXT.zip (updated through P.L.2026 c.90) + LCTOC-TEXT.zip"
+ },
+ "CA": {
+  "sections": 161497,
+  "refs": 103397,
+  "live": 100821,
+  "repealed": 0,
+  "absent": 1269,
+  "unscored_no_neighbours": 1307,
+  "excluded": {
+   "commencing": 83930,
+   "bare-ref-ambiguous-qualifier": 9731,
+   "other-code/act/title": 10721,
+   "multi-section-list": 1399,
+   "range/etseq": 2261,
+   "session-law/typo": 164,
+   "code-colon-list": 21,
+   "as-it-existed": 704,
+   "former": 779
+  },
+  "unique_dead_targets": 899,
+  "sample_precision": "27/30",
+  "source": "downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip LAW_SECTION_TBL.dat + 162,611 lobs (current sections only, CONS excluded)"
+ }
+}

@@ -1,0 +1,22 @@
+jurisdiction,family,citing_citation,target_citation,label,destination,evidence_quote,official_url,verification,recheck,checked_on
+ID,state_statute,Idaho Code § 19-2520E,Idaho Code § 19-2520A,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title19/T19CH25/,official_index,blind_confirmed,2026-12-09
+ID,state_statute,Idaho Code § 25-2712,Idaho Code § 25-2706,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title25/T25CH27/,official_index,blind_confirmed,2026-12-09
+ID,state_statute,Idaho Code § 25-301,Idaho Code § 25-229,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title25/T25CH2/,official_index,single_pass,2026-12-09
+ID,state_statute,Idaho Code § 28-10-102,Idaho Code § 45-1301,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title45/T45CH13/,official_index,blind_confirmed,2026-12-09
+ID,state_statute,Idaho Code § 31-212,Idaho Code § 9-329,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title9/T9CH3/,official_index,blind_confirmed,2026-12-09
+ID,state_statute,Idaho Code § 31-212,Idaho Code § 9-330,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title9/T9CH3/,official_index,single_pass,2026-12-09
+ID,state_statute,Idaho Code § 33-2101A,Idaho Code § 33-4006,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title33/T33CH40/,official_index,blind_confirmed,2026-12-09
+ID,state_statute,Idaho Code § 33-518,Idaho Code § 59-1009,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title59/T59CH10/,official_index,blind_confirmed,2026-12-09
+ID,state_statute,Idaho Code § 33-5218,Idaho Code § 33-5208,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title33/T33CH52/,official_index,single_pass,2026-12-09
+ID,state_statute,Idaho Code § 39-1322,Idaho Code § 31-1512,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title31/T31CH15/,official_index,blind_confirmed,2026-12-09
+ID,state_statute,Idaho Code § 41-2822,Idaho Code § 41-2821,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title41/T41CH28/,official_index,single_pass,2026-12-09
+ID,state_statute,Idaho Code § 41-324,Idaho Code § 41-403,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title41/T41CH4/,official_index,single_pass,2026-12-09
+ID,state_statute,Idaho Code § 42-1404,Idaho Code § 42-1408A,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title42/T42CH14/,official_index,single_pass,2026-12-09
+ID,state_statute,Idaho Code § 42-211,Idaho Code § 42-203,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title42/T42CH2/,official_index,single_pass,2026-12-09
+ID,state_statute,Idaho Code § 42-3505,Idaho Code § 42-3403,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title42/T42CH34/,official_index,single_pass,2026-12-09
+ID,state_statute,Idaho Code § 43-1312,Idaho Code § 5-511,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title5/T5CH5/,official_index,blind_confirmed,2026-12-09
+ID,state_statute,Idaho Code § 57-302,Idaho Code § 31-2307,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title31/T31CH23/,official_index,single_pass,2026-12-09
+ID,state_statute,Idaho Code § 57-829,Idaho Code § 56-1018,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title56/T56CH10/,official_index,single_pass,2026-12-09
+ID,state_statute,Idaho Code § 57-830,Idaho Code § 56-1018B,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title56/T56CH10/,official_index,single_pass,2026-12-09
+ID,state_statute,Idaho Code § 67-835,Idaho Code § 58-330,absent,,,https://legislature.idaho.gov/statutesrules/idstat/Title58/T58CH3/,official_index,single_pass,2026-12-09
+ID,state_to_usc,Idaho Code § 34-410A,42 U.S.C. 1973ff,moved,52 U.S.C. 20301,"OLRC release 119-154 XML 42|1973ff: § 1973ff. Transferred Editorial Notes Codification Section 1973ff was editorially reclassified as section 20301 of Title 52 , Voting and Elections.",https://legislature.idaho.gov/statutesrules/idstat/Title34/T34CH4/SECT34-410A/,official_page,blind_confirmed,2026-12-09

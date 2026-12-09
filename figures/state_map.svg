@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="704" height="628" viewBox="0 0 704 628" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Confirmed dead cross-references per state</title>
+<rect width="704" height="628" rx="8" fill="#ffffff"/>
+<text x="24" y="30" font-size="17" font-weight="600" fill="#191919">Every state has at least one confirmed example</text>
+<text x="24" y="50" font-size="13" fill="#666666">Confirmed examples per state. A darker tile means we checked more, not that the law is worse.</text>
+<rect x="24" y="64" width="56" height="56" rx="4" fill="#84b9f3"><title>Alaska: 7</title></rect>
+<text x="52.0" y="88" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">AK</text>
+<text x="52.0" y="107" font-size="13" text-anchor="middle" fill="#191919">7</text>
+<rect x="624" y="64" width="56" height="56" rx="4" fill="#338ced"><title>Maine: 13</title></rect>
+<text x="652.0" y="88" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">ME</text>
+<text x="652.0" y="107" font-size="13" text-anchor="middle" fill="#ffffff">13</text>
+<rect x="564" y="124" width="56" height="56" rx="4" fill="#338ced"><title>Vermont: 17</title></rect>
+<text x="592.0" y="148" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">VT</text>
+<text x="592.0" y="167" font-size="13" text-anchor="middle" fill="#ffffff">17</text>
+<rect x="624" y="124" width="56" height="56" rx="4" fill="#1b64be"><title>New Hampshire: 20</title></rect>
+<text x="652.0" y="148" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">NH</text>
+<text x="652.0" y="167" font-size="13" text-anchor="middle" fill="#ffffff">20</text>
+<rect x="24" y="184" width="56" height="56" rx="4" fill="#338ced"><title>Washington: 19</title></rect>
+<text x="52.0" y="208" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">WA</text>
+<text x="52.0" y="227" font-size="13" text-anchor="middle" fill="#ffffff">19</text>
+<rect x="84" y="184" width="56" height="56" rx="4" fill="#1b64be"><title>Idaho: 21</title></rect>
+<text x="112.0" y="208" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">ID</text>
+<text x="112.0" y="227" font-size="13" text-anchor="middle" fill="#ffffff">21</text>
+<rect x="144" y="184" width="56" height="56" rx="4" fill="#84b9f3"><title>Montana: 8</title></rect>
+<text x="172.0" y="208" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">MT</text>
+<text x="172.0" y="227" font-size="13" text-anchor="middle" fill="#191919">8</text>
+<rect x="204" y="184" width="56" height="56" rx="4" fill="#338ced"><title>North Dakota: 16</title></rect>
+<text x="232.0" y="208" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">ND</text>
+<text x="232.0" y="227" font-size="13" text-anchor="middle" fill="#ffffff">16</text>
+<rect x="264" y="184" width="56" height="56" rx="4" fill="#84b9f3"><title>Minnesota: 9</title></rect>
+<text x="292.0" y="208" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">MN</text>
+<text x="292.0" y="227" font-size="13" text-anchor="middle" fill="#191919">9</text>
+<rect x="324" y="184" width="56" height="56" rx="4" fill="#0e3d7e"><title>Illinois: 32</title></rect>
+<text x="352.0" y="208" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">IL</text>
+<text x="352.0" y="227" font-size="13" text-anchor="middle" fill="#ffffff">32</text>
+<rect x="384" y="184" width="56" height="56" rx="4" fill="#338ced"><title>Wisconsin: 17</title></rect>
+<text x="412.0" y="208" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">WI</text>
+<text x="412.0" y="227" font-size="13" text-anchor="middle" fill="#ffffff">17</text>
+<rect x="444" y="184" width="56" height="56" rx="4" fill="#338ced"><title>Michigan: 19</title></rect>
+<text x="472.0" y="208" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">MI</text>
+<text x="472.0" y="227" font-size="13" text-anchor="middle" fill="#ffffff">19</text>
+<rect x="504" y="184" width="56" height="56" rx="4" fill="#0e3d7e"><title>New York: 38</title></rect>
+<text x="532.0" y="208" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">NY</text>
+<text x="532.0" y="227" font-size="13" text-anchor="middle" fill="#ffffff">38</text>
+<rect x="564" y="184" width="56" height="56" rx="4" fill="#338ced"><title>Rhode Island: 18</title></rect>
+<text x="592.0" y="208" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">RI</text>
+<text x="592.0" y="227" font-size="13" text-anchor="middle" fill="#ffffff">18</text>
+<rect x="624" y="184" width="56" height="56" rx="4" fill="#84b9f3"><title>Massachusetts: 9</title></rect>
+<text x="652.0" y="208" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">MA</text>
+<text x="652.0" y="227" font-size="13" text-anchor="middle" fill="#191919">9</text>
+<rect x="24" y="244" width="56" height="56" rx="4" fill="#1b64be"><title>Oregon: 20</title></rect>
+<text x="52.0" y="268" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">OR</text>
+<text x="52.0" y="287" font-size="13" text-anchor="middle" fill="#ffffff">20</text>
+<rect x="84" y="244" width="56" height="56" rx="4" fill="#84b9f3"><title>Nevada: 4</title></rect>
+<text x="112.0" y="268" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">NV</text>
+<text x="112.0" y="287" font-size="13" text-anchor="middle" fill="#191919">4</text>
+<rect x="144" y="244" width="56" height="56" rx="4" fill="#1b64be"><title>Wyoming: 20</title></rect>
+<text x="172.0" y="268" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">WY</text>
+<text x="172.0" y="287" font-size="13" text-anchor="middle" fill="#ffffff">20</text>
+<rect x="204" y="244" width="56" height="56" rx="4" fill="#1b64be"><title>South Dakota: 21</title></rect>
+<text x="232.0" y="268" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">SD</text>
+<text x="232.0" y="287" font-size="13" text-anchor="middle" fill="#ffffff">21</text>
+<rect x="264" y="244" width="56" height="56" rx="4" fill="#338ced"><title>Iowa: 15</title></rect>
+<text x="292.0" y="268" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">IA</text>
+<text x="292.0" y="287" font-size="13" text-anchor="middle" fill="#ffffff">15</text>
+<rect x="324" y="244" width="56" height="56" rx="4" fill="#338ced"><title>Indiana: 11</title></rect>
+<text x="352.0" y="268" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">IN *</text>
+<text x="352.0" y="287" font-size="13" text-anchor="middle" fill="#ffffff">11</text>
+<rect x="384" y="244" width="56" height="56" rx="4" fill="#1b64be"><title>Ohio: 22</title></rect>
+<text x="412.0" y="268" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">OH</text>
+<text x="412.0" y="287" font-size="13" text-anchor="middle" fill="#ffffff">22</text>
+<rect x="444" y="244" width="56" height="56" rx="4" fill="#338ced"><title>Pennsylvania: 10</title></rect>
+<text x="472.0" y="268" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">PA</text>
+<text x="472.0" y="287" font-size="13" text-anchor="middle" fill="#ffffff">10</text>
+<rect x="504" y="244" width="56" height="56" rx="4" fill="#84b9f3"><title>New Jersey: 3</title></rect>
+<text x="532.0" y="268" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">NJ *</text>
+<text x="532.0" y="287" font-size="13" text-anchor="middle" fill="#191919">3</text>
+<rect x="564" y="244" width="56" height="56" rx="4" fill="#0e3d7e"><title>Connecticut: 44</title></rect>
+<text x="592.0" y="268" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">CT</text>
+<text x="592.0" y="287" font-size="13" text-anchor="middle" fill="#ffffff">44</text>
+<rect x="24" y="304" width="56" height="56" rx="4" fill="#1b64be"><title>California: 25</title></rect>
+<text x="52.0" y="328" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">CA *</text>
+<text x="52.0" y="347" font-size="13" text-anchor="middle" fill="#ffffff">25</text>
+<rect x="84" y="304" width="56" height="56" rx="4" fill="#338ced"><title>Utah: 19</title></rect>
+<text x="112.0" y="328" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">UT</text>
+<text x="112.0" y="347" font-size="13" text-anchor="middle" fill="#ffffff">19</text>
+<rect x="144" y="304" width="56" height="56" rx="4" fill="#338ced"><title>Colorado: 17</title></rect>
+<text x="172.0" y="328" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">CO *</text>
+<text x="172.0" y="347" font-size="13" text-anchor="middle" fill="#ffffff">17</text>
+<rect x="204" y="304" width="56" height="56" rx="4" fill="#338ced"><title>Nebraska: 15</title></rect>
+<text x="232.0" y="328" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">NE</text>
+<text x="232.0" y="347" font-size="13" text-anchor="middle" fill="#ffffff">15</text>
+<rect x="264" y="304" width="56" height="56" rx="4" fill="#338ced"><title>Missouri: 16</title></rect>
+<text x="292.0" y="328" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">MO</text>
+<text x="292.0" y="347" font-size="13" text-anchor="middle" fill="#ffffff">16</text>
+<rect x="324" y="304" width="56" height="56" rx="4" fill="#1b64be"><title>Kentucky: 22</title></rect>
+<text x="352.0" y="328" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">KY</text>
+<text x="352.0" y="347" font-size="13" text-anchor="middle" fill="#ffffff">22</text>
+<rect x="384" y="304" width="56" height="56" rx="4" fill="#1b64be"><title>West Virginia: 22</title></rect>
+<text x="412.0" y="328" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">WV</text>
+<text x="412.0" y="347" font-size="13" text-anchor="middle" fill="#ffffff">22</text>
+<rect x="444" y="304" width="56" height="56" rx="4" fill="#338ced"><title>Virginia: 18</title></rect>
+<text x="472.0" y="328" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">VA</text>
+<text x="472.0" y="347" font-size="13" text-anchor="middle" fill="#ffffff">18</text>
+<rect x="504" y="304" width="56" height="56" rx="4" fill="#84b9f3"><title>Maryland: 7</title></rect>
+<text x="532.0" y="328" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">MD</text>
+<text x="532.0" y="347" font-size="13" text-anchor="middle" fill="#191919">7</text>
+<rect x="564" y="304" width="56" height="56" rx="4" fill="#1b64be"><title>Delaware: 20</title></rect>
+<text x="592.0" y="328" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">DE</text>
+<text x="592.0" y="347" font-size="13" text-anchor="middle" fill="#ffffff">20</text>
+<rect x="84" y="364" width="56" height="56" rx="4" fill="#1b64be"><title>Arizona: 22</title></rect>
+<text x="112.0" y="388" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">AZ</text>
+<text x="112.0" y="407" font-size="13" text-anchor="middle" fill="#ffffff">22</text>
+<rect x="144" y="364" width="56" height="56" rx="4" fill="#338ced"><title>New Mexico: 18</title></rect>
+<text x="172.0" y="388" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">NM</text>
+<text x="172.0" y="407" font-size="13" text-anchor="middle" fill="#ffffff">18</text>
+<rect x="204" y="364" width="56" height="56" rx="4" fill="#1b64be"><title>Kansas: 27</title></rect>
+<text x="232.0" y="388" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">KS</text>
+<text x="232.0" y="407" font-size="13" text-anchor="middle" fill="#ffffff">27</text>
+<rect x="264" y="364" width="56" height="56" rx="4" fill="#84b9f3"><title>Arkansas: 2</title></rect>
+<text x="292.0" y="388" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">AR</text>
+<text x="292.0" y="407" font-size="13" text-anchor="middle" fill="#191919">2</text>
+<rect x="324" y="364" width="56" height="56" rx="4" fill="#84b9f3"><title>Tennessee: 6</title></rect>
+<text x="352.0" y="388" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">TN</text>
+<text x="352.0" y="407" font-size="13" text-anchor="middle" fill="#191919">6</text>
+<rect x="384" y="364" width="56" height="56" rx="4" fill="#1b64be"><title>North Carolina: 27</title></rect>
+<text x="412.0" y="388" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">NC</text>
+<text x="412.0" y="407" font-size="13" text-anchor="middle" fill="#ffffff">27</text>
+<rect x="444" y="364" width="56" height="56" rx="4" fill="#338ced"><title>South Carolina: 15</title></rect>
+<text x="472.0" y="388" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">SC</text>
+<text x="472.0" y="407" font-size="13" text-anchor="middle" fill="#ffffff">15</text>
+<rect x="504" y="364" width="56" height="56" rx="4" fill="#338ced"><title>District of Columbia: 11</title></rect>
+<text x="532.0" y="388" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">DC</text>
+<text x="532.0" y="407" font-size="13" text-anchor="middle" fill="#ffffff">11</text>
+<rect x="204" y="424" width="56" height="56" rx="4" fill="#1b64be"><title>Oklahoma: 22</title></rect>
+<text x="232.0" y="448" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">OK</text>
+<text x="232.0" y="467" font-size="13" text-anchor="middle" fill="#ffffff">22</text>
+<rect x="264" y="424" width="56" height="56" rx="4" fill="#338ced"><title>Louisiana: 18</title></rect>
+<text x="292.0" y="448" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">LA</text>
+<text x="292.0" y="467" font-size="13" text-anchor="middle" fill="#ffffff">18</text>
+<rect x="324" y="424" width="56" height="56" rx="4" fill="#338ced"><title>Mississippi: 12</title></rect>
+<text x="352.0" y="448" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">MS</text>
+<text x="352.0" y="467" font-size="13" text-anchor="middle" fill="#ffffff">12</text>
+<rect x="384" y="424" width="56" height="56" rx="4" fill="#338ced"><title>Alabama: 14</title></rect>
+<text x="412.0" y="448" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">AL</text>
+<text x="412.0" y="467" font-size="13" text-anchor="middle" fill="#ffffff">14</text>
+<rect x="444" y="424" width="56" height="56" rx="4" fill="#84b9f3"><title>Georgia: 3</title></rect>
+<text x="472.0" y="448" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">GA</text>
+<text x="472.0" y="467" font-size="13" text-anchor="middle" fill="#191919">3</text>
+<rect x="24" y="484" width="56" height="56" rx="4" fill="#338ced"><title>Hawaii: 14</title></rect>
+<text x="52.0" y="508" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">HI</text>
+<text x="52.0" y="527" font-size="13" text-anchor="middle" fill="#ffffff">14</text>
+<rect x="204" y="484" width="56" height="56" rx="4" fill="#1b64be"><title>Texas: 21</title></rect>
+<text x="232.0" y="508" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">TX</text>
+<text x="232.0" y="527" font-size="13" text-anchor="middle" fill="#ffffff">21</text>
+<rect x="504" y="484" width="56" height="56" rx="4" fill="#338ced"><title>Florida: 12</title></rect>
+<text x="532.0" y="508" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">FL</text>
+<text x="532.0" y="527" font-size="13" text-anchor="middle" fill="#ffffff">12</text>
+<text x="24" y="583" font-size="13" fill="#666666">Examples</text>
+<rect x="96" y="570" width="18" height="18" rx="3" fill="#84b9f3"/>
+<text x="120" y="583" font-size="13" fill="#191919">1-9</text>
+<rect x="178" y="570" width="18" height="18" rx="3" fill="#338ced"/>
+<text x="202" y="583" font-size="13" fill="#191919">10-19</text>
+<rect x="260" y="570" width="18" height="18" rx="3" fill="#1b64be"/>
+<text x="284" y="583" font-size="13" fill="#191919">20-29</text>
+<rect x="342" y="570" width="18" height="18" rx="3" fill="#0e3d7e"/>
+<text x="366" y="583" font-size="13" fill="#191919">30+</text>
+<text x="24" y="612" font-size="13" fill="#666666">* We also counted every reference in this state's code (see the chart above).</text>
+</svg>

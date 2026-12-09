@@ -1,0 +1,8 @@
+# Internal working files: never published
+POSTS.md
+WRITEUP.md
+NOTES_INTERNAL.md
+internal/
+*.pkl
+__pycache__/
+.DS_Store

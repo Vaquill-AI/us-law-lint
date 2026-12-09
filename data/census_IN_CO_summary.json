@@ -1,0 +1,36 @@
+{
+ "IN": {
+  "sections_in_official_files": 83148,
+  "current_sections_citing": 76388,
+  "refs": 23365,
+  "by_label": {
+   "live": 23284,
+   "chapter_repealed": 30,
+   "expired": 8,
+   "chapter_gone": 10,
+   "repealed": 7,
+   "chapter_expired": 12,
+   "absent": 5,
+   "bulk_list": 8,
+   "title_repealed": 1
+  },
+  "dead_total": 53,
+  "sample_precision": "27/30",
+  "note": "sections_in_official_files includes 6.7k Repealed/Expired entries; titles 7 and 17 do not exist on iga.in.gov; 7.1 and 37 included. current_sections_citing excludes repealed/expired and transitional (-0.N, prior law) sections"
+ },
+ "CO": {
+  "sections_in_official_files": 33453,
+  "current_sections_citing": 30257,
+  "refs": 38793,
+  "by_label": {
+   "live": 38666,
+   "absent": 28,
+   "repealed": 78,
+   "chapter_gone": 20,
+   "unknown_title": 1
+  },
+  "dead_total": 126,
+  "sample_precision": "29/30",
+  "note": "33,453 headers incl. repealed ones taken from the title TOC; all 44 titles plus 25.5 and 26.5 fetched; annotations after the Source line are not scanned"
+ }
+}

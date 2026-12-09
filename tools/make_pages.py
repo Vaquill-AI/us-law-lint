@@ -1,0 +1,363 @@
+"""Build the browsable pages from the data files.
+
+Run from the repo root after every data change:
+
+    python3 tools/make_pages.py
+
+Writes:
+  states/README.md           index of all 50 states, DC and federal law
+  states/<xx>.md             one page per state: every confirmed reference with its official link,
+                             and every reference removed on the second check, with the reason
+  states/full/<xx>.md        the full-count list for California, New Jersey, Colorado and Indiana
+  states/csv/<xx>.csv        the same rows as a spreadsheet
+  federal/us-code.md, federal/regulations.md, federal/regulations-structural/title-<n>.md
+and refreshes the state table between the state-table markers in README.md.
+Standard library only.
+"""
+
+import csv
+import io
+import json
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+
+NAMES = {
+    "AK": "Alaska", "AL": "Alabama", "AR": "Arkansas", "AZ": "Arizona", "CA": "California",
+    "CO": "Colorado", "CT": "Connecticut", "DC": "District of Columbia", "DE": "Delaware",
+    "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "IA": "Iowa", "ID": "Idaho",
+    "IL": "Illinois", "IN": "Indiana", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana",
+    "MA": "Massachusetts", "MD": "Maryland", "ME": "Maine", "MI": "Michigan", "MN": "Minnesota",
+    "MO": "Missouri", "MS": "Mississippi", "MT": "Montana", "NC": "North Carolina",
+    "ND": "North Dakota", "NE": "Nebraska", "NH": "New Hampshire", "NJ": "New Jersey",
+    "NM": "New Mexico", "NV": "Nevada", "NY": "New York", "OH": "Ohio", "OK": "Oklahoma",
+    "OR": "Oregon", "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina",
+    "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VA": "Virginia",
+    "VT": "Vermont", "WA": "Washington", "WI": "Wisconsin", "WV": "West Virginia", "WY": "Wyoming",
+}
+
+HOW = {
+    "official_page": "the target's page on the official site",
+    "official_index": "the official chapter or title index, which does not list the target",
+    "official_bulk_file": "the official download of the code",
+    "official_session_law": "the enacted act that repealed the target (the official code site needs a CAPTCHA)",
+    "official_page_archived": "an archived copy of the official page (the live site would not load)",
+}
+
+CENSUS_DEAD = {
+    "IN": {"repealed", "absent", "chapter_repealed", "chapter_gone", "title_repealed"},
+    "CO": {"repealed", "absent", "chapter_gone"},
+    "CA": {"absent"},
+    "NJ": {"repealed", "absent"},
+}
+CENSUS_LABEL = {
+    "repealed": "Repealed", "absent": "Not in the official code", "chapter_repealed": "Whole chapter repealed",
+    "chapter_gone": "Whole chapter gone", "title_repealed": "Whole title repealed",
+}
+
+
+def read(name):
+    p = DATA / name
+    return [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+
+
+def esc(s):
+    return str(s or "").replace("|", "\\|").replace("\n", " ").replace("\r", " ").strip()
+
+
+def short(s, n=140):
+    s = esc(s)
+    return s if len(s) <= n else s[: n - 1].rstrip() + "..."
+
+
+def usc_url(cite):
+    m = re.search(r"(\d+)\s+U\.?S\.?C\.?\s*(?:§+\s*)?([0-9A-Za-z\-\.]+)", cite or "")
+    if not m:
+        return None
+    t, s = m.group(1), m.group(2).rstrip(".")
+    return f"https://uscode.house.gov/us/usc/t{t}/s{s}"
+
+
+def cfr_url(cite):
+    m = re.search(r"(\d+)\s+CFR\s+(?:part\s+)?([0-9A-Za-z\-\.]+)", cite or "")
+    if not m:
+        return None
+    t, s = m.group(1), m.group(2).rstrip(".")
+    kind = "section" if "." in s else "part"
+    return f"https://www.ecfr.gov/current/title-{t}/{kind}-{s}"
+
+
+def link(text, url):
+    if url:
+        url = str(url).split()[0]
+    return f"[{esc(text)}]({url})" if url else esc(text)
+
+
+def what_happened(r):
+    lab = r["label"]
+    if lab == "repealed":
+        s = "**Repealed**"
+    elif lab == "moved":
+        d = r.get("destination") or ""
+        s = f"**Moved** to {link(d, usc_url(d) or cfr_url(d))}"
+    elif lab == "removed_reserved":
+        s = "**Removed** (shown as [Reserved])"
+    else:
+        s = "**Not in the official code**"
+    if r.get("evidence_quote"):
+        s += f"<br>*{short(r['evidence_quote'], 160)}*"
+    return s
+
+
+def second(r):
+    return "Yes" if r.get("recheck") == "blind_confirmed" else "Not yet"
+
+
+def citing_cell(r):
+    c = r["citing_citation"]
+    if r["family"] in ("usc",):
+        return link(c, usc_url(c))
+    if r["family"] in ("cfr", "cfr_to_usc"):
+        return link(c, cfr_url(c))
+    if r["family"] == "state_to_usc":
+        return link(c, r.get("official_url"))
+    return esc(c)
+
+
+def target_cell(r):
+    t = r["target_citation"]
+    if "U.S.C" in t:
+        return link(t, usc_url(t))
+    if "CFR" in t:
+        return link(t, cfr_url(t))
+    return esc(t)
+
+
+def proof_cell(r):
+    if r["family"] == "state_to_usc":
+        return link("US Code status", usc_url(r["target_citation"]) or r.get("target_official_url"))
+    url = r.get("official_url")
+    if r["family"] == "usc":
+        url = usc_url(r["target_citation"]) or url
+    return link("official source", url)
+
+
+def confirmed_table(rows):
+    out = ["| # | Section that points | Points at | What happened | Proof | Checked twice |",
+           "| ---: | --- | --- | --- | --- | --- |"]
+    for i, r in enumerate(rows, 1):
+        out.append(f"| {i} | {citing_cell(r)} | {target_cell(r)} | {what_happened(r)} | {proof_cell(r)} | {second(r)} |")
+    return "\n".join(out)
+
+
+def removed_table(rows):
+    out = ["| Section that points | Pointed at | Why we removed it |", "| --- | --- | --- |"]
+    for r in rows:
+        out.append(f"| {esc(r['citing_citation'])} | {esc(r['target_citation'])} | {short(r['why_removed'], 220)} |")
+    return "\n".join(out)
+
+
+def counts(rows):
+    c = Counter(r["label"] for r in rows)
+    return c["repealed"], c["moved"], c["absent"] + c["removed_reserved"]
+
+
+def write_csv(path, rows, cols):
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=cols, extrasaction="ignore")
+    w.writeheader()
+    for r in rows:
+        w.writerow({k: r.get(k) for k in cols})
+    path.write_text(buf.getvalue())
+
+
+CSV_COLS = ["jurisdiction", "family", "citing_citation", "target_citation", "label", "destination",
+            "evidence_quote", "official_url", "verification", "recheck", "checked_on"]
+
+
+def census(st):
+    f = {"CA": "census_CA.jsonl", "NJ": "census_NJ.jsonl", "IN": "census_IN.jsonl", "CO": "census_CO.jsonl"}.get(st)
+    if not f:
+        return []
+    return [r for r in read(f) if r["label"] in CENSUS_DEAD[st]]
+
+
+def census_totals(st):
+    if st in ("CA", "NJ"):
+        s = json.loads((DATA / "census_CA_NJ_summary.json").read_text())[st]
+        return s["refs"], s["sample_precision"]
+    if st in ("IN", "CO"):
+        s = json.loads((DATA / "census_IN_CO_summary.json").read_text())[st]
+        return s["refs"], s["sample_precision"]
+    return None, None
+
+
+def full_page(st, rows):
+    refs, prec = census_totals(st)
+    name = NAMES[st]
+    lines = [f"# {name}: every dead reference in the official code", "",
+             f"[Back to {name}](../{st.lower()}.md) · [All states](../README.md)", "",
+             f"We checked **all {refs:,} references** from one section of {name}'s official code to another.",
+             f"**{len(rows):,}** point at a section that is gone. A random sample of 30 was checked one by one: {prec} correct.", "",
+             "Each row gives the citing section, the target, what the official files show, and the words around the reference.", "",
+             "| # | Section that points | Points at | Official files show | Words around the reference | Source |",
+             "| ---: | --- | --- | --- | --- | --- |"]
+    for i, r in enumerate(sorted(rows, key=lambda r: (r["citing_citation"], r["target_citation"])), 1):
+        ctx = r.get("citing_snippet") or r.get("context") or ""
+        lines.append(f"| {i} | {esc(r['citing_citation'])} | {esc(r['target_citation'])} | "
+                     f"{CENSUS_LABEL.get(r['label'], esc(r['label']))} | {short(ctx, 160)} | {link('official file', r.get('official_url'))} |")
+    return "\n".join(lines) + "\n"
+
+
+def state_page(st, rows, removed, full_rows):
+    name = NAMES[st]
+    rep, mov, gone = counts(rows)
+    twice = sum(1 for r in rows if r.get("recheck") == "blind_confirmed")
+    inside = [r for r in rows if r["family"] == "state_statute"]
+    to_usc = [r for r in rows if r["family"] == "state_to_usc"]
+    hows = Counter(r["verification"] for r in rows)
+    L = [f"# {name}", "", "[All states](README.md) · [Project home](../README.md)", ""]
+    L.append(f"**{len(rows)} confirmed references** in {name}'s law point at a section that is gone: "
+             f"{rep} repealed, {mov} moved, {gone} not in the official code.")
+    L.append(f"{twice} of {len(rows)} were confirmed a second time by a reviewer who was not told our answer.")
+    if removed:
+        L.append(f"{len(removed)} more were removed on that second check; they are listed at the bottom with the reason.")
+    L.append("")
+    if full_rows:
+        refs, prec = census_totals(st)
+        L += [f"> **Counted in full.** We also checked every reference in {name}'s official code: "
+              f"**{len(full_rows):,} of {refs:,}** point at a section that is gone (sample accuracy {prec}). "
+              f"[See every one](full/{st.lower()}.md).", ""]
+    L.append("**How each row was checked:** " + "; ".join(f"{n} against {HOW[h]}" for h, n in hows.most_common()) + ".")
+    L += ["", f"Download: [{st.lower()}.csv](csv/{st.lower()}.csv) (opens in any spreadsheet).", ""]
+    if inside:
+        L += [f"## References inside {name}'s code ({len(inside)})", "", confirmed_table(inside), ""]
+    if to_usc:
+        L += [f"## References from {name}'s code to the US Code ({len(to_usc)})", "",
+              "The section link opens the state's official page; the proof link opens the US Code section, which shows it was repealed or moved.", "",
+              confirmed_table(to_usc), ""]
+    if removed:
+        L += [f"## Checked and removed ({len(removed)})", "",
+              "These looked dead at first. A second reviewer checked them on the official source and found they are not, or that we could not prove it, so they are not counted.", "",
+              removed_table(removed), ""]
+    return "\n".join(L) + "\n"
+
+
+def federal_pages(rows, removed):
+    fed = ROOT / "federal"
+    fed.mkdir(exist_ok=True)
+    usc = [r for r in rows if r["family"] == "usc"]
+    by_title = defaultdict(list)
+    for r in usc:
+        by_title[int(re.match(r"(\d+)", r["citing_citation"]).group(1))].append(r)
+    rep, mov, gone = counts(usc)
+    L = ["# US Code", "", "[All jurisdictions](../states/README.md) · [Project home](../README.md)", "",
+         f"**{len(usc)} references** from one US Code section to another point at a section that is gone: "
+         f"{rep} repealed, {mov} moved, {gone} not in the official code.",
+         "Every row was checked against the official US Code release (Public Law 119-154). "
+         "Section links open the official US Code site.", "",
+         "Titles: " + " · ".join(f"[{t}](#title-{t})" for t in sorted(by_title)), ""]
+    for t in sorted(by_title):
+        rs = sorted(by_title[t], key=lambda r: (r["citing_citation"], r["target_citation"]))
+        L += [f"## Title {t}", "", confirmed_table(rs), ""]
+    rem = [r for r in removed if r["family"] == "usc"]
+    if rem:
+        L += [f"## Checked and removed ({len(rem)})", "", removed_table(rem), ""]
+    (fed / "us-code.md").write_text("\n".join(L) + "\n")
+
+    cfr = [r for r in rows if r["family"] == "cfr"]
+    c2u = [r for r in rows if r["family"] == "cfr_to_usc"]
+    struct = read("cfr_structural.jsonl")
+    L = ["# Federal regulations (CFR)", "", "[All jurisdictions](../states/README.md) · [Project home](../README.md)", "",
+         f"**{len(cfr)} references** between regulations were opened one by one on the official eCFR site, "
+         f"and **{len(c2u)}** regulations cite a US Code section that is gone.",
+         f"A further **{len(struct):,}** were checked against the official eCFR structure only "
+         "([listed by title](regulations-structural/README.md)); a sample of 145 found 128 correct, so treat that count as an estimate.", "",
+         f"## Regulation to regulation ({len(cfr)})", "", confirmed_table(cfr), "",
+         f"## Regulation to US Code ({len(c2u)})", "", confirmed_table(c2u), ""]
+    rem = [r for r in removed if r["family"] in ("cfr", "cfr_to_usc")]
+    if rem:
+        L += [f"## Checked and removed ({len(rem)})", "", removed_table(rem), ""]
+    (fed / "regulations.md").write_text("\n".join(L) + "\n")
+
+    sd = fed / "regulations-structural"
+    sd.mkdir(exist_ok=True)
+    bt = defaultdict(list)
+    for r in struct:
+        bt[int(re.match(r"(\d+)", r["citing_citation"]).group(1))].append(r)
+    idx = ["# Federal regulations: checked against the official structure", "",
+           "[Back](../regulations.md)", "",
+           "Each target is missing from, or marked removed in, the official eCFR structure for its title. "
+           "These were not opened one by one; a sample of 145 found 128 correct.", "",
+           "| Title | References |", "| ---: | ---: |"]
+    for t in sorted(bt):
+        idx.append(f"| [Title {t}](title-{t}.md) | {len(bt[t])} |")
+        rs = sorted(bt[t], key=lambda r: (r["citing_citation"], r["target_citation"]))
+        page = [f"# CFR Title {t}: references to sections that are gone", "", "[All titles](README.md)", "",
+                confirmed_table(rs).replace("| Checked twice |", "| Checked |").replace("| Not yet |", "| Structure |")]
+        (sd / f"title-{t}.md").write_text("\n".join(page) + "\n")
+    (sd / "README.md").write_text("\n".join(idx) + "\n")
+    return len(usc), len(cfr) + len(c2u)
+
+
+def main():
+    rows = read("verified.jsonl")
+    removed = read("removed.jsonl")
+    by_st = defaultdict(list)
+    rem_st = defaultdict(list)
+    for r in rows:
+        by_st[r["jurisdiction"]].append(r)
+    for r in removed:
+        rem_st[r["jurisdiction"]].append(r)
+
+    sdir = ROOT / "states"
+    (sdir / "csv").mkdir(parents=True, exist_ok=True)
+    (sdir / "full").mkdir(exist_ok=True)
+    table = []
+    for st in sorted(NAMES, key=lambda s: NAMES[s]):
+        rs = sorted(by_st.get(st, []), key=lambda r: (r["family"] != "state_statute", r["citing_citation"], r["target_citation"]))
+        rem = rem_st.get(st, [])
+        full_rows = census(st)
+        (sdir / f"{st.lower()}.md").write_text(state_page(st, rs, rem, full_rows))
+        write_csv(sdir / "csv" / f"{st.lower()}.csv", rs, CSV_COLS)
+        if full_rows:
+            (sdir / "full" / f"{st.lower()}.md").write_text(full_page(st, full_rows))
+        rep, mov, gone = counts(rs)
+        full = f"[{len(full_rows):,} of {census_totals(st)[0]:,}](states/full/{st.lower()}.md)" if full_rows else ""
+        table.append((st, len(rs), rep, mov, gone, len(rem), full))
+
+    n_usc, n_cfr = federal_pages(by_st.get("US", []), rem_st.get("US", []))
+    write_csv(ROOT / "federal" / "us-code.csv", [r for r in by_st["US"] if r["family"] == "usc"], CSV_COLS)
+    write_csv(ROOT / "federal" / "regulations.csv", [r for r in by_st["US"] if r["family"] != "usc"], CSV_COLS)
+
+    def md_table(prefix):
+        out = ["| State | Confirmed | Repealed | Moved | Not there | Removed on second check | Counted in full |",
+               "| --- | ---: | ---: | ---: | ---: | ---: | --- |"]
+        for st, n, rep, mov, gone, rem, full in table:
+            f = full.replace("](states/", f"]({prefix}") if full else ""
+            out.append(f"| [{NAMES[st]}]({prefix}{st.lower()}.md) | {n} | {rep} | {mov} | {gone} | {rem} | {f} |")
+        return "\n".join(out)
+
+    idx = ["# Every jurisdiction", "", "[Project home](../README.md)", "",
+           "Click a name to see every confirmed reference, the official page that proves it, and what we checked and removed.", "",
+           "## Federal law", "",
+           f"- [US Code](../federal/us-code.md): {n_usc} confirmed references",
+           f"- [Federal regulations](../federal/regulations.md): {n_cfr} opened one by one, plus about 4,200 checked against the official structure", "",
+           "## States and Washington, DC", "", md_table(""), ""]
+    (sdir / "README.md").write_text("\n".join(idx) + "\n")
+
+    readme = ROOT / "README.md"
+    text = readme.read_text()
+    start, end = "<!-- state-table:start -->", "<!-- state-table:end -->"
+    if start in text and end in text:
+        head, rest = text.split(start, 1)
+        _, tail = rest.split(end, 1)
+        readme.write_text(f"{head}{start}\n\n{md_table('states/')}\n\n{end}{tail}")
+    print("states", len(table), "rows", sum(t[1] for t in table), "removed", len(removed))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,12 @@
+jurisdiction,family,citing_citation,target_citation,label,destination,evidence_quote,official_url,verification,recheck,checked_on
+DC,state_statute,D.C. Code § 1-523.01,D.C. Code § 3-731,repealed,,Repealed] | D.C.,https://code.dccouncil.gov/us/dc/council/code/sections/3-731,official_page,blind_confirmed,2026-12-09
+DC,state_statute,D.C. Code § 10-1202.05,D.C. Code § 10-1202.17,repealed,,Repealed] | D.C.,https://code.dccouncil.gov/us/dc/council/code/sections/10-1202.17,official_page,blind_confirmed,2026-12-09
+DC,state_statute,D.C. Code § 22-1006,D.C. Code § 22-1014,repealed,,Repealed] | D.C.,https://code.dccouncil.gov/us/dc/council/code/sections/22-1014,official_page,blind_confirmed,2026-12-09
+DC,state_statute,D.C. Code § 29-1303.02,D.C. Code § 29-306,absent,,,https://code.dccouncil.gov/us/dc/council/code/sections/29-306,official_page,blind_confirmed,2026-12-09
+DC,state_statute,D.C. Code § 34-1253.02,D.C. Code § 29-301.53,absent,,,https://code.dccouncil.gov/us/dc/council/code/sections/29-301.53,official_page,blind_confirmed,2026-12-09
+DC,state_statute,D.C. Code § 42-2161.02,D.C. Code § 42-2161.05,repealed,,Repealed] | D.C.,https://code.dccouncil.gov/us/dc/council/code/sections/42-2161.05,official_page,blind_confirmed,2026-12-09
+DC,state_statute,D.C. Code § 47-1401,D.C. Code § 42-1739,repealed,,Repealed] | D.C.,https://code.dccouncil.gov/us/dc/council/code/sections/42-1739,official_page,blind_confirmed,2026-12-09
+DC,state_statute,D.C. Code § 47-1806.03,D.C. Code § 47-387.01,repealed,,Repealed] | D.C.,https://code.dccouncil.gov/us/dc/council/code/sections/47-387.01,official_page,blind_confirmed,2026-12-09
+DC,state_statute,D.C. Code § 47-811.03,D.C. Code § 47-1317.01,absent,,,https://code.dccouncil.gov/us/dc/council/code/sections/47-1317.01,official_page,blind_confirmed,2026-12-09
+DC,state_statute,D.C. Code § 9-1105.01,D.C. Code § 1-1409,absent,,,https://code.dccouncil.gov/us/dc/council/code/sections/1-1409,official_page,blind_confirmed,2026-12-09
+DC,state_to_usc,D.C. Code § 1-1061.02,42 U.S.C. 1973ff,moved,52 U.S.C. 20301,"OLRC release 119-154 XML 42|1973ff: § 1973ff. Transferred Editorial Notes Codification Section 1973ff was editorially reclassified as section 20301 of Title 52 , Voting and Elections.",https://code.dccouncil.gov/us/dc/council/code/sections/1-1061.02,official_page,blind_confirmed,2026-12-09

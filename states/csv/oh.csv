@@ -1,0 +1,23 @@
+jurisdiction,family,citing_citation,target_citation,label,destination,evidence_quote,official_url,verification,recheck,checked_on
+OH,state_statute,Ohio Rev. Code § 123.01,Ohio Rev. Code § 123.77,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-123,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 125.081,Ohio Rev. Code § 123.151,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-123,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 1522.121,Ohio Rev. Code § 1521.122,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-1521,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 184.37,Ohio Rev. Code § 184.26,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-184,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 2953.57,Ohio Rev. Code § 2953.82,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-2953,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 3315.29,Ohio Rev. Code § 3315.27,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-3315,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 3702.30,Ohio Rev. Code § 3702.12,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-3702,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 3734.05,Ohio Rev. Code § 3727.01,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-3727,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 4507.1614,Ohio Rev. Code § 4507.162,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-4507,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 5101.57,Ohio Rev. Code § 124.85,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-124,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 5101.63,Ohio Rev. Code § 3701.881,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-3701,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 5103.09,Ohio Rev. Code § 5101.132,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-5101,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 5120.65,Ohio Rev. Code § 5101.58,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-5101,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 5126.026,Ohio Rev. Code § 5126.022,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-5126,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 5126.09,Ohio Rev. Code § 5126.061,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-5126,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 5139.281,Ohio Rev. Code § 2151.41,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-2151,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 5180.42,Ohio Rev. Code § 5101.85,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-5101,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 5531.147,Ohio Rev. Code § 5533.144,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-5533,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 5727.84,Ohio Rev. Code § 3326.33,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-3326,official_index,blind_confirmed,2026-12-09
+OH,state_statute,Ohio Rev. Code § 5735.141,Ohio Rev. Code § 5735.145,absent,,,https://codes.ohio.gov/ohio-revised-code/chapter-5735,official_index,blind_confirmed,2026-12-09
+OH,state_to_usc,Ohio Rev. Code § 149.311,16 U.S.C. 470a,repealed,,"OLRC release 119-154 XML 16|470a: § 470a. Repealed. Pub. L. 113-287, § 7 , Dec. 19, 2014 , 128 Stat. 3272 Section, Pub. L. 89-665, title I, § 101 , Oct. 15, 1966 , 80 Stat. 915 ; Pub. L. 93-54, § 1(d) , July 1, 1973 , 87 Stat. 139 ;",https://codes.ohio.gov/ohio-revised-code/section-149.311,official_page,blind_confirmed,2026-12-09
+OH,state_to_usc,Ohio Rev. Code § 4141.242,25 U.S.C. 450b,moved,25 U.S.C. 5304,OLRC release 119-154 XML 25|450b: § 450b. Transferred Editorial Notes Codification Section 450b was editorially reclassified as section 5304 of this title .,https://codes.ohio.gov/ohio-revised-code/section-4141.242,official_page,blind_confirmed,2026-12-09
