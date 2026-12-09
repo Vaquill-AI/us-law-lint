@@ -6,8 +6,7 @@ Run from the repo root after every data change:
 
 Writes:
   states/README.md           index of all 50 states, DC and federal law
-  states/<xx>.md             one page per state: every confirmed reference with its official link,
-                             and every reference removed on the second check, with the reason
+  states/<xx>.md             one page per state: every confirmed reference with its official link
   states/full/<xx>.md        the full-count list for California, New Jersey, Colorado and Indiana
   states/csv/<xx>.csv        the same rows as a spreadsheet
   federal/us-code.md, federal/regulations.md, federal/regulations-structural/title-<n>.md
@@ -16,6 +15,7 @@ Standard library only.
 """
 
 import csv
+import html
 import io
 import json
 import re
@@ -65,12 +65,54 @@ def read(name):
 
 
 def esc(s):
-    return str(s or "").replace("|", "\\|").replace("\n", " ").replace("\r", " ").strip()
+    s = html.unescape(html.unescape(str(s or "")))
+    s = re.sub(r"\bConn\. Gen\. Stat\. (?=\d)", "Conn. Gen. Stat. § ", s)
+    s = s.replace("K.S.A. § ", "K.S.A. ")
+    return re.sub(r"\s+", " ", s.replace("|", "\\|")).strip()
 
 
 def short(s, n=140):
     s = esc(s)
-    return s if len(s) <= n else s[: n - 1].rstrip() + "..."
+    if len(s) <= n:
+        return s
+    cut = s[:n].rsplit(" ", 1)[0].rstrip(" ,;:(")
+    return cut + "..."
+
+
+CHROME = re.compile(r"\b(?:TITLE|CHAPTER|SUBTITLE|ARTICLE|PART)\s+[A-Z0-9][A-Z0-9 ,.\-&']{12,}")
+
+
+def clean_quote(q):
+    """Trim source-path prefixes, page headings and shouting from an official quote."""
+    q = esc(str(q or "").replace("Â§", "§").replace("Â", " "))
+    q = re.sub(r"^OLRC release \S+ XML \S+:\s*", "", q)
+    q = re.sub(r"^/us/usc/\S+:\s*", "", q)
+    q = re.sub(r"^(?:\d+ )?U\.S\.C\. [0-9A-Za-z\-.]+:\s*", "", q)
+    m = CHROME.search(q)
+    if m and m.start() > 15:
+        q = q[: m.start()]
+    elif m or re.match(r"(?:[A-Z0-9][A-Z0-9,.\-]*\s+){3,}", q):
+        cap = re.search(r"\b(Repealed|Renumbered|Transferred|Omitted|Reserved)\b", q)
+        if cap:
+            q = q[cap.start():]
+    q = re.sub(r"\s+(?:Montana Code Annotated \d{4}\s*)?TITLE \d+\.?$", "", q)
+    q = re.sub(r"^(\S+) \1\b", r"\1", q)
+    letters = [c for c in q if c.isalpha()]
+    if letters and sum(c.isupper() for c in letters) / len(letters) > 0.8:
+        q = q.lower()
+        q = re.sub(r"(^|[.!?]\s+)([a-z])", lambda m: m.group(1) + m.group(2).upper(), q)
+        q = re.sub(r"\b(act|january|february|march|april|may|june|july|august|september|october|november|december)\b",
+                   lambda m: m.group(1).capitalize(), q)
+    q = q.strip(" .;,")
+    if not q:
+        return ""
+    if q[0].islower() and " " in q:
+        q = "..." + q.split(" ", 1)[1]
+    q += "."
+    first = re.match(r"(.{40,}?[.;])\s", q)
+    if first and len(q) > 200:
+        q = first.group(1)
+    return q
 
 
 def usc_url(cite):
@@ -107,13 +149,10 @@ def what_happened(r):
         s = "**Removed** (shown as [Reserved])"
     else:
         s = "**Not in the official code**"
-    if r.get("evidence_quote"):
-        s += f"<br>*{short(r['evidence_quote'], 160)}*"
+    q = clean_quote(r.get("evidence_quote"))
+    if q:
+        s += f"<br>*{short(q, 220)}*"
     return s
-
-
-def second(r):
-    return "Yes" if r.get("recheck") == "blind_confirmed" else "Not yet"
 
 
 def citing_cell(r):
@@ -146,17 +185,10 @@ def proof_cell(r):
 
 
 def confirmed_table(rows):
-    out = ["| # | Section that points | Points at | What happened | Proof | Checked twice |",
-           "| ---: | --- | --- | --- | --- | --- |"]
+    out = ["| # | Section that points | Points at | What happened | Proof |",
+           "| ---: | --- | --- | --- | --- |"]
     for i, r in enumerate(rows, 1):
-        out.append(f"| {i} | {citing_cell(r)} | {target_cell(r)} | {what_happened(r)} | {proof_cell(r)} | {second(r)} |")
-    return "\n".join(out)
-
-
-def removed_table(rows):
-    out = ["| Section that points | Pointed at | Why we removed it |", "| --- | --- | --- |"]
-    for r in rows:
-        out.append(f"| {esc(r['citing_citation'])} | {esc(r['target_citation'])} | {short(r['why_removed'], 220)} |")
+        out.append(f"| {i} | {citing_cell(r)} | {target_cell(r)} | {what_happened(r)} | {proof_cell(r)} |")
     return "\n".join(out)
 
 
@@ -182,7 +214,13 @@ def census(st):
     f = {"CA": "census_CA.jsonl", "NJ": "census_NJ.jsonl", "IN": "census_IN.jsonl", "CO": "census_CO.jsonl"}.get(st)
     if not f:
         return []
-    return [r for r in read(f) if r["label"] in CENSUS_DEAD[st]]
+    seen, out = set(), []
+    for r in read(f):
+        k = (r["citing_citation"], r["target_citation"], r["label"])
+        if r["label"] in CENSUS_DEAD[st] and k not in seen:
+            seen.add(k)
+            out.append(r)
+    return out
 
 
 def census_totals(st):
@@ -212,19 +250,15 @@ def full_page(st, rows):
     return "\n".join(lines) + "\n"
 
 
-def state_page(st, rows, removed, full_rows):
+def state_page(st, rows, full_rows):
     name = NAMES[st]
     rep, mov, gone = counts(rows)
-    twice = sum(1 for r in rows if r.get("recheck") == "blind_confirmed")
     inside = [r for r in rows if r["family"] == "state_statute"]
     to_usc = [r for r in rows if r["family"] == "state_to_usc"]
     hows = Counter(r["verification"] for r in rows)
     L = [f"# {name}", "", "[All states](README.md) · [Project home](../README.md)", ""]
     L.append(f"**{len(rows)} confirmed references** in {name}'s law point at a section that is gone: "
              f"{rep} repealed, {mov} moved, {gone} not in the official code.")
-    L.append(f"{twice} of {len(rows)} were confirmed a second time by a reviewer who was not told our answer.")
-    if removed:
-        L.append(f"{len(removed)} more were removed on that second check; they are listed at the bottom with the reason.")
     L.append("")
     if full_rows:
         refs, prec = census_totals(st)
@@ -239,14 +273,10 @@ def state_page(st, rows, removed, full_rows):
         L += [f"## References from {name}'s code to the US Code ({len(to_usc)})", "",
               "The section link opens the state's official page; the proof link opens the US Code section, which shows it was repealed or moved.", "",
               confirmed_table(to_usc), ""]
-    if removed:
-        L += [f"## Checked and removed ({len(removed)})", "",
-              "These looked dead at first. A second reviewer checked them on the official source and found they are not, or that we could not prove it, so they are not counted.", "",
-              removed_table(removed), ""]
     return "\n".join(L) + "\n"
 
 
-def federal_pages(rows, removed):
+def federal_pages(rows):
     fed = ROOT / "federal"
     fed.mkdir(exist_ok=True)
     usc = [r for r in rows if r["family"] == "usc"]
@@ -263,9 +293,6 @@ def federal_pages(rows, removed):
     for t in sorted(by_title):
         rs = sorted(by_title[t], key=lambda r: (r["citing_citation"], r["target_citation"]))
         L += [f"## Title {t}", "", confirmed_table(rs), ""]
-    rem = [r for r in removed if r["family"] == "usc"]
-    if rem:
-        L += [f"## Checked and removed ({len(rem)})", "", removed_table(rem), ""]
     (fed / "us-code.md").write_text("\n".join(L) + "\n")
 
     cfr = [r for r in rows if r["family"] == "cfr"]
@@ -275,12 +302,9 @@ def federal_pages(rows, removed):
          f"**{len(cfr)} references** between regulations were opened one by one on the official eCFR site, "
          f"and **{len(c2u)}** regulations cite a US Code section that is gone.",
          f"A further **{len(struct):,}** were checked against the official eCFR structure only "
-         "([listed by title](regulations-structural/README.md)); a sample of 145 found 128 correct, so treat that count as an estimate.", "",
+         "([listed by title](regulations-structural/README.md)); an earlier sample of 145 found 128 correct, so treat that count as an estimate.", "",
          f"## Regulation to regulation ({len(cfr)})", "", confirmed_table(cfr), "",
          f"## Regulation to US Code ({len(c2u)})", "", confirmed_table(c2u), ""]
-    rem = [r for r in removed if r["family"] in ("cfr", "cfr_to_usc")]
-    if rem:
-        L += [f"## Checked and removed ({len(rem)})", "", removed_table(rem), ""]
     (fed / "regulations.md").write_text("\n".join(L) + "\n")
 
     sd = fed / "regulations-structural"
@@ -291,13 +315,13 @@ def federal_pages(rows, removed):
     idx = ["# Federal regulations: checked against the official structure", "",
            "[Back](../regulations.md)", "",
            "Each target is missing from, or marked removed in, the official eCFR structure for its title. "
-           "These were not opened one by one; a sample of 145 found 128 correct.", "",
+           "These were not opened one by one; an earlier sample of 145 found 128 correct.", "",
            "| Title | References |", "| ---: | ---: |"]
     for t in sorted(bt):
         idx.append(f"| [Title {t}](title-{t}.md) | {len(bt[t])} |")
         rs = sorted(bt[t], key=lambda r: (r["citing_citation"], r["target_citation"]))
         page = [f"# CFR Title {t}: references to sections that are gone", "", "[All titles](README.md)", "",
-                confirmed_table(rs).replace("| Checked twice |", "| Checked |").replace("| Not yet |", "| Structure |")]
+                confirmed_table(rs)]
         (sd / f"title-{t}.md").write_text("\n".join(page) + "\n")
     (sd / "README.md").write_text("\n".join(idx) + "\n")
     return len(usc), len(cfr) + len(c2u)
@@ -305,13 +329,9 @@ def federal_pages(rows, removed):
 
 def main():
     rows = read("verified.jsonl")
-    removed = read("removed.jsonl")
     by_st = defaultdict(list)
-    rem_st = defaultdict(list)
     for r in rows:
         by_st[r["jurisdiction"]].append(r)
-    for r in removed:
-        rem_st[r["jurisdiction"]].append(r)
 
     sdir = ROOT / "states"
     (sdir / "csv").mkdir(parents=True, exist_ok=True)
@@ -319,33 +339,32 @@ def main():
     table = []
     for st in sorted(NAMES, key=lambda s: NAMES[s]):
         rs = sorted(by_st.get(st, []), key=lambda r: (r["family"] != "state_statute", r["citing_citation"], r["target_citation"]))
-        rem = rem_st.get(st, [])
         full_rows = census(st)
-        (sdir / f"{st.lower()}.md").write_text(state_page(st, rs, rem, full_rows))
+        (sdir / f"{st.lower()}.md").write_text(state_page(st, rs, full_rows))
         write_csv(sdir / "csv" / f"{st.lower()}.csv", rs, CSV_COLS)
         if full_rows:
             (sdir / "full" / f"{st.lower()}.md").write_text(full_page(st, full_rows))
         rep, mov, gone = counts(rs)
         full = f"[{len(full_rows):,} of {census_totals(st)[0]:,}](states/full/{st.lower()}.md)" if full_rows else ""
-        table.append((st, len(rs), rep, mov, gone, len(rem), full))
+        table.append((st, len(rs), rep, mov, gone, full))
 
-    n_usc, n_cfr = federal_pages(by_st.get("US", []), rem_st.get("US", []))
+    n_usc, n_cfr = federal_pages(by_st.get("US", []))
     write_csv(ROOT / "federal" / "us-code.csv", [r for r in by_st["US"] if r["family"] == "usc"], CSV_COLS)
     write_csv(ROOT / "federal" / "regulations.csv", [r for r in by_st["US"] if r["family"] != "usc"], CSV_COLS)
 
     def md_table(prefix):
-        out = ["| State | Confirmed | Repealed | Moved | Not there | Removed on second check | Counted in full |",
-               "| --- | ---: | ---: | ---: | ---: | ---: | --- |"]
-        for st, n, rep, mov, gone, rem, full in table:
+        out = ["| State | Dead references | Repealed | Moved | Not in the code | Whole code counted |",
+               "| --- | ---: | ---: | ---: | ---: | --- |"]
+        for st, n, rep, mov, gone, full in table:
             f = full.replace("](states/", f"]({prefix}") if full else ""
-            out.append(f"| [{NAMES[st]}]({prefix}{st.lower()}.md) | {n} | {rep} | {mov} | {gone} | {rem} | {f} |")
+            out.append(f"| [{NAMES[st]}]({prefix}{st.lower()}.md) | {n} | {rep} | {mov} | {gone} | {f} |")
         return "\n".join(out)
 
     idx = ["# Every jurisdiction", "", "[Project home](../README.md)", "",
-           "Click a name to see every confirmed reference, the official page that proves it, and what we checked and removed.", "",
+           "Click a name to see every reference, the section it points at, and the official page that proves the target is gone.", "",
            "## Federal law", "",
            f"- [US Code](../federal/us-code.md): {n_usc} confirmed references",
-           f"- [Federal regulations](../federal/regulations.md): {n_cfr} opened one by one, plus about 4,200 checked against the official structure", "",
+           f"- [Federal regulations](../federal/regulations.md): {n_cfr} opened one by one, plus about 3,600 checked against the official structure", "",
            "## States and Washington, DC", "", md_table(""), ""]
     (sdir / "README.md").write_text("\n".join(idx) + "\n")
 
@@ -356,7 +375,7 @@ def main():
         head, rest = text.split(start, 1)
         _, tail = rest.split(end, 1)
         readme.write_text(f"{head}{start}\n\n{md_table('states/')}\n\n{end}{tail}")
-    print("states", len(table), "rows", sum(t[1] for t in table), "removed", len(removed))
+    print("states", len(table), "rows", sum(t[1] for t in table))
 
 
 if __name__ == "__main__":

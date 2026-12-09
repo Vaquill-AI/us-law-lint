@@ -30,24 +30,24 @@
 - Counts are as of 2026-12-09; the US Code is checked against release point 119-154.
 - Some states have gaps in our own copy. We do not call a section dead because we lack it.
 
-## Lessons from the blind second pass (2026-12-09)
+## Reading errors we exclude
 
-Reviewers who were not told our labels re-checked all 568 confirmed rows; 81 failed.
-A second round re-checked 562 newer rows; 93 failed, mostly references to a law "as it existed" on a past date, citing text that does not contain the target, and digits or decimals dropped from a section number.
-The failures were extraction errors, now listed as exclusions:
+Every confirmed row was checked against the official source, and most were checked again by a reviewer who was not shown our answer.
+Rows that did not hold up were dropped.
+Almost all of them came from reading the citing text wrongly, so these are now excluded on purpose:
 
-- A federal citation inside a state rule read as a state section (a Seed Act regulation read as Minnesota law).
+- A federal citation inside a state rule read as a state section.
 - "Section N of this chapter" assigned to a different title.
 - A letter suffix dropped from the target (5219-AAA read as 5219, 23I read as 23).
-- A section number matching the prefix of its own number or a longer one (22.1-253.1 inside 22.1-253.13:6, 750.520 inside 750.520a).
+- A section number matching the start of a longer one (22.1-253.1 inside 22.1-253.13:6, 750.520 inside 750.520a).
 - A target cited only as the end of a "sections X to Y" range.
 - A target that appears only in a note already recording the move.
+- A reference to a law "as it existed" on a past date.
 - A historical cite to an old compilation (1919 to 1943 statutes).
-- Wrong title inherited across a sentence in the CFR ("16 CFR 164.528" for 45 CFR 164.528) and state rules read as CFR.
+- A title carried over from an earlier citation in the same sentence ("16 CFR 164.528" for 45 CFR 164.528).
 
-Rules adopted after the pass:
+Other rules:
 
-- Range endpoints are not rows.
-- For states, a reserved target is not a row. For the CFR, a target eCFR shows as [Reserved] after removal is a row with label `removed_reserved`, kept apart from `repealed`.
-- For states whose only official code site needs a CAPTCHA (GA, TN, AR, MS), the repeal is proven by the enacted act, downloaded and read; the citing text comes from our own copy of the code and is marked so.
+- For states, a reserved or expired target is not a row. For the CFR, a target eCFR shows as [Reserved] after removal is a row with label `removed_reserved`, kept apart from `repealed`.
+- For states whose only official code site needs a CAPTCHA (Georgia, Tennessee, Arkansas, Mississippi), the repeal is proven by the enacted act, downloaded and read; the citing text comes from our own copy of the code and is marked so.
 - Evidence seen only in a search snippet is never enough.

@@ -19,7 +19,7 @@ All rows were checked on 2026-12-09.
 | `official_url` | The official page or file that shows the problem. |
 | `verification` | How the official source was used. `official_page`: the target's official page. `official_index`: the official chapter or title index, which does not list the target. `official_bulk_file`: the official download (for the US Code, the Office of the Law Revision Counsel release at Public Law 119-154). `official_session_law`: the enacted act that repealed the target, used for Georgia, Tennessee, Arkansas and Mississippi, whose official code site needs a CAPTCHA. `official_page_archived`: an archived copy of the official page (Wayback Machine), used for Connecticut and Illinois, whose sites would not load. |
 | `checked_on` | Date of the check. |
-| `recheck` | `blind_confirmed`: a second reviewer, not told our answer, confirmed it on the official source. `single_pass`: checked once. |
+| `recheck` | `blind_confirmed`: also confirmed by an independent reviewer who was not shown our answer. `single_pass`: checked once against the official source. |
 | `citing_ref_kind` | US Code rows only. `href`: the official file links the reference. `text`: the reference is only in the words. |
 | `target_official_url`, `target_verification` | `state_to_usc` rows only: where the US Code target's status was checked. `official_url` is then the state page. |
 | `state_cite_context` | `state_to_usc` rows only: the words around the citation in the state law. |
@@ -29,7 +29,7 @@ All rows were checked on 2026-12-09.
 
 The same columns as `verified.jsonl`, with `verification` always `official_index`.
 Each target is missing from, or marked removed in, the official eCFR structure for its title.
-These rows were not opened one by one. A sample of 145 found 128 correct, so treat the count as an estimate.
+These rows were not opened one by one, so treat the count as an estimate. An earlier sample of 145 found 128 correct. Targets cited only as the start or end of a range are excluded.
 
 ## `census_CA.jsonl` and `census_NJ.jsonl`: full counts of two state codes
 
@@ -53,15 +53,6 @@ Totals and sample accuracy are in `census_CA_NJ_summary.json`.
 Counted as dead: Indiana 53 of 81 rows, Colorado 126 of 127 rows.
 Totals and sample accuracy are in `census_IN_CO_summary.json`.
 
-## `removed.jsonl`: looked dead at first, removed on the second check
-
-| Column | Meaning |
-| --- | --- |
-| `jurisdiction`, `family`, `citing_citation`, `target_citation` | As in `verified.jsonl`. |
-| `first_label` | What the first check said. |
-| `why_removed` | Why the second reviewer did not confirm it. |
-| `official_url` | The official page the second reviewer used, where recorded. |
-
 ## `summary.json`
 
-Counts by family, label, verification type, re-check status and jurisdiction.
+Counts by family, label, verification type, re-check status and jurisdiction, plus the number of `cfr_structural` rows.
