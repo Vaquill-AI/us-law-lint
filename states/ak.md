@@ -12,10 +12,10 @@ Download: [ak.csv](csv/ak.csv) (opens in any spreadsheet).
 
 | # | Section that points | Points at | What happened | Proof |
 | ---: | --- | --- | --- | --- |
-| 1 | Alaska Stat. § 28.10.221 | Alaska Stat. § 28.10.068 | **Not in the official code** | [official source](https://www.akleg.gov/basis/statutes.asp?media=print&secStart=28.10.001&secEnd=28.10.999) |
+| 1 | Alaska Stat. § 28.10.221 | Alaska Stat. § 28.10.068 | **Not in the official code** | [official source (no such section)](https://www.akleg.gov/basis/statutes.asp?media=print&secStart=28.10.001&secEnd=28.10.999) |
 | 2 | Alaska Stat. § 31.25.040 | Alaska Stat. § 36.30.175 | **Repealed**<br>*Sec. 36.30.175. Alaska veterans' preference. [Repealed, § 26 ch 59 SLA 2013. For current law, see AS 36.30.321 .].* | [official source](https://www.akleg.gov/basis/statutes.asp?media=print&secStart=36.30.001&secEnd=36.30.999) |
-| 3 | Alaska Stat. § 39.35.165 | Alaska Stat. § 39.35.341 | **Not in the official code** | [official source](https://www.akleg.gov/basis/statutes.asp?media=print&secStart=39.35.001&secEnd=39.35.999) |
-| 4 | Alaska Stat. § 39.35.958 | Alaska Stat. § 39.30.730 | **Not in the official code** | [official source](https://www.akleg.gov/basis/statutes.asp?media=print&secStart=39.30.001&secEnd=39.30.999) |
+| 3 | Alaska Stat. § 39.35.165 | Alaska Stat. § 39.35.341 | **Not in the official code** | [official source (no such section)](https://www.akleg.gov/basis/statutes.asp?media=print&secStart=39.35.001&secEnd=39.35.999) |
+| 4 | Alaska Stat. § 39.35.958 | Alaska Stat. § 39.30.730 | **Not in the official code** | [official source (no such section)](https://www.akleg.gov/basis/statutes.asp?media=print&secStart=39.30.001&secEnd=39.30.999) |
 | 5 | Alaska Stat. § 43.55.023 | Alaska Stat. § 43.20.043 | **Repealed**<br>*Sec. 43.20.043. Gas exploration and development tax credit. [Repealed, §§ 2, 5, ch 61 SLA 2003, as amended by § 16 ch 15 SLA 2010.].* | [official source](https://www.akleg.gov/basis/statutes.asp?media=print&secStart=43.20.001&secEnd=43.20.999) |
 | 6 | Alaska Stat. § 46.15.037 | Alaska Stat. § 16.05.870 | **Repealed**<br>*Sec. 16.05.870. Protection of fish and game. [Repealed, E.O. No. 107, § 44 (2003).].* | [official source](https://www.akleg.gov/basis/statutes.asp?media=print&secStart=16.05.001&secEnd=16.05.999) |
 

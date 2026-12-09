@@ -38,5 +38,5 @@ The section link opens the state's official page; the proof link opens the US Co
 
 | # | Section that points | Points at | What happened | Proof |
 | ---: | --- | --- | --- | --- |
-| 1 | [N.H. Rev. Stat. § 433-C:3](https://www.gencourt.state.nh.us/rsa/html/XL/433-C/433-C-3.htm) | [7 U.S.C. 5940](https://uscode.house.gov/us/usc/t7/s5940) | **Repealed**<br>*§ 5940. Repealed. Pub. L. 115-334, title VII, § 7605(b) , Dec. 20, 2018 , 132 Stat. 4829 ; Pub. L. 116-159, div. A, § 122 , Oct. 1, 2020 , 134 Stat. 714 ; Pub. L. 116-260, div. A, title VII, § 782.* | [US Code status](https://uscode.house.gov/us/usc/t7/s5940) |
+| 1 | [N.H. Rev. Stat. § 433-C:3](https://www.gencourt.state.nh.us/rsa/html/XL/433-C/433-C-3.htm) | [7 U.S.C. 5940](https://uscode.house.gov/us/usc/t7/s5940) | **Repealed**<br>*§ 5940. Repealed. Pub. L. 115-334, title VII, § 7605(b) , Dec. 20, 2018 , 132 Stat. 4829 ; Pub. L. 116-159, div. A, § 122 , Oct. 1, 2020 , 134 Stat. 714 ; Pub. L. 116-260, div. A, title VII, § 782...* | [US Code status](https://uscode.house.gov/us/usc/t7/s5940) |
 

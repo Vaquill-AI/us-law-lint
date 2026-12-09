@@ -12,25 +12,25 @@ Download: [de.csv](csv/de.csv) (opens in any spreadsheet).
 
 | # | Section that points | Points at | What happened | Proof |
 | ---: | --- | --- | --- | --- |
-| 1 | 10 Del. C. § 8709 | 10 Del. C. § 8708 | **Repealed**<br>*§ 8708. Register in Chancery [Repealed]. Repealed by 73 Del. Laws, c. 91.* | [official source](https://delcode.delaware.gov/title10/c087/index.html) |
-| 2 | 10 Del. C. § 921 | 13 Del. C. § 519 | **Repealed**<br>*§ 519. Child support liens. Repealed by 71 Del. Laws, c. 216.* | [official source](https://delcode.delaware.gov/title13/c005/sc02/index.html) |
-| 3 | 11 Del. C. § 2702 | 11 Del. C. § 652 | **Repealed**<br>*§ 652. Self-abortion; class A misdemeanor [Repealed]. 11 Del. C. 1953.* | [official source](https://delcode.delaware.gov/title11/c005/sc02/index.html) |
-| 4 | 11 Del. C. § 2702 | 11 Del. C. § 653 | **Repealed**<br>*§ 653. Issuing abortional articles; class B misdemeanor [Repealed]. 11 Del. C. 1953.* | [official source](https://delcode.delaware.gov/title11/c005/sc02/index.html) |
-| 5 | 11 Del. C. § 616 | 11 Del. C. § 826A | **Repealed**<br>*§ 826A. Home invasion; class B felony [Repealed]. 78 Del. Laws, c. 252.* | [official source](https://delcode.delaware.gov/title11/c005/sc03/index.html) |
-| 6 | 15 Del. C. § 1702 | 15 Del. C. § 1711 | **Repealed**<br>*§ 1711. Notice by registered or certified mail. Repealed by 75 Del Laws, c. 232.* | [official source](https://delcode.delaware.gov/title15/c017/index.html) |
+| 1 | 10 Del. C. § 8709 | 10 Del. C. § 8708 | **Repealed**<br>*§ 8708. Register in Chancery [Repealed]. Repealed by 73 Del. Laws, c. 91...* | [official source](https://delcode.delaware.gov/title10/c087/index.html) |
+| 2 | 10 Del. C. § 921 | 13 Del. C. § 519 | **Repealed**<br>*§ 519. Child support liens. Repealed by 71 Del. Laws, c. 216...* | [official source](https://delcode.delaware.gov/title13/c005/sc02/index.html) |
+| 3 | 11 Del. C. § 2702 | 11 Del. C. § 652 | **Repealed**<br>*§ 652. Self-abortion; class A misdemeanor [Repealed]. 11 Del. C. 1953...* | [official source](https://delcode.delaware.gov/title11/c005/sc02/index.html) |
+| 4 | 11 Del. C. § 2702 | 11 Del. C. § 653 | **Repealed**<br>*§ 653. Issuing abortional articles; class B misdemeanor [Repealed]. 11 Del. C. 1953...* | [official source](https://delcode.delaware.gov/title11/c005/sc02/index.html) |
+| 5 | 11 Del. C. § 616 | 11 Del. C. § 826A | **Repealed**<br>*§ 826A. Home invasion; class B felony [Repealed]. 78 Del. Laws, c. 252...* | [official source](https://delcode.delaware.gov/title11/c005/sc03/index.html) |
+| 6 | 15 Del. C. § 1702 | 15 Del. C. § 1711 | **Repealed**<br>*§ 1711. Notice by registered or certified mail. Repealed by 75 Del Laws, c. 232...* | [official source](https://delcode.delaware.gov/title15/c017/index.html) |
 | 7 | 16 Del. C. § 4795 | 16 Del. C. § 4774 | **Repealed** | [official source](https://delcode.delaware.gov/title16/c047/index.html) |
-| 8 | 18 Del. C. § 7205 | 18 Del. C. § 7210 | **Repealed**<br>*§ 7210. Small Employer Health Reinsurance Program [Repealed]. Repealed by 77 Del. Laws, c. 106.* | [official source](https://delcode.delaware.gov/title18/c072/index.html) |
+| 8 | 18 Del. C. § 7205 | 18 Del. C. § 7210 | **Repealed**<br>*§ 7210. Small Employer Health Reinsurance Program [Repealed]. Repealed by 77 Del. Laws, c. 106...* | [official source](https://delcode.delaware.gov/title18/c072/index.html) |
 | 9 | 18 Del. C. § 7207 | 18 Del. C. § 7210 | **Repealed**<br>*Repealed].* | [official source](https://delcode.delaware.gov/title18/c072/index.html) |
-| 10 | 19 Del. C. § 751 | 19 Del. C. § 905 | **Repealed**<br>*§ 905. Wage rate for handicapped workers [Repealed]. 19 Del. C. 1953.* | [official source](https://delcode.delaware.gov/title19/c009/index.html) |
-| 11 | 21 Del. C. § 2805 | 10 Del. C. § 3112 | **Repealed**<br>*§ 3112. Service of process on nonresident operators of motor vehicles [Repealed]. Repealed by 76 Del. Laws, c. 329.* | [official source](https://delcode.delaware.gov/title10/c031/index.html) |
-| 12 | 21 Del. C. § 4177H | 21 Del. C. § 4177F | **Repealed**<br>*§ 4177F. Ignition Interlock Device Program [Repealed]. 67 Del. Laws, c. 437.* | [official source](https://delcode.delaware.gov/title21/c041/sc09/index.html) |
+| 10 | 19 Del. C. § 751 | 19 Del. C. § 905 | **Repealed**<br>*§ 905. Wage rate for handicapped workers [Repealed]. 19 Del. C. 1953...* | [official source](https://delcode.delaware.gov/title19/c009/index.html) |
+| 11 | 21 Del. C. § 2805 | 10 Del. C. § 3112 | **Repealed**<br>*§ 3112. Service of process on nonresident operators of motor vehicles [Repealed]. Repealed by 76 Del. Laws, c. 329...* | [official source](https://delcode.delaware.gov/title10/c031/index.html) |
+| 12 | 21 Del. C. § 4177H | 21 Del. C. § 4177F | **Repealed**<br>*§ 4177F. Ignition Interlock Device Program [Repealed]. 67 Del. Laws, c. 437...* | [official source](https://delcode.delaware.gov/title21/c041/sc09/index.html) |
 | 13 | 26 Del. C. § 1402 | 26 Del. C. § 1305 | **Repealed**<br>*Repealed].* | [official source](https://delcode.delaware.gov/title26/c013/index.html) |
-| 14 | 29 Del. C. § 2315 | 29 Del. C. § 909 | **Repealed**<br>*§ 909. Fees for certified copies of private acts [Repealed]. 13 Del. Laws, c. 1.* | [official source](https://delcode.delaware.gov/title29/c009/index.html) |
-| 15 | 29 Del. C. § 5281 | 29 Del. C. § 5550 | **Repealed**<br>*§ 5550. Establishment of Post Retirement Health Insurance Premium Fund [Repealed]. Repealed by 76 Del. Laws, c. 70.* | [official source](https://delcode.delaware.gov/title29/c055/sc03/index.html) |
-| 16 | 29 Del. C. § 6102A | 12 Del. C. § 1198 | **Not in the official code** | [official source](https://delcode.delaware.gov/title12/c011/index.html) |
+| 14 | 29 Del. C. § 2315 | 29 Del. C. § 909 | **Repealed**<br>*§ 909. Fees for certified copies of private acts [Repealed]. 13 Del. Laws, c. 1...* | [official source](https://delcode.delaware.gov/title29/c009/index.html) |
+| 15 | 29 Del. C. § 5281 | 29 Del. C. § 5550 | **Repealed**<br>*§ 5550. Establishment of Post Retirement Health Insurance Premium Fund [Repealed]. Repealed by 76 Del. Laws, c. 70...* | [official source](https://delcode.delaware.gov/title29/c055/sc03/index.html) |
+| 16 | 29 Del. C. § 6102A | 12 Del. C. § 1198 | **Not in the official code** | [official source (no such section)](https://delcode.delaware.gov/title12/c011/index.html) |
 | 17 | 31 Del. C. § 309 | 11 Del. C. § 651 | **Repealed** | [official source](https://delcode.delaware.gov/title11/c005/index.html) |
-| 18 | 4 Del. C. § 1339 | 4 Del. C. § 1342 | **Repealed**<br>*§ 1342. Conditional license [Repealed]. 84 Del. Laws, c. 24.* | [official source](https://delcode.delaware.gov/title4/c013/sc03/index.html) |
-| 19 | 7 Del. C. § 7902 | 29 Del. C. § 8028 | **Repealed**<br>*§ 8028. Division of boiler safety [Repealed]. 74 Del. Laws, c. 110.* | [official source](https://delcode.delaware.gov/title29/c080/sc01/index.html) |
+| 18 | 4 Del. C. § 1339 | 4 Del. C. § 1342 | **Repealed**<br>*§ 1342. Conditional license [Repealed]. 84 Del. Laws, c. 24...* | [official source](https://delcode.delaware.gov/title4/c013/sc03/index.html) |
+| 19 | 7 Del. C. § 7902 | 29 Del. C. § 8028 | **Repealed**<br>*§ 8028. Division of boiler safety [Repealed]. 74 Del. Laws, c. 110...* | [official source](https://delcode.delaware.gov/title29/c080/sc01/index.html) |
 
 ## References from Delaware's code to the US Code (1)
 

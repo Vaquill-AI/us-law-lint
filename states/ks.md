@@ -45,5 +45,5 @@ The section link opens the state's official page; the proof link opens the US Co
 
 | # | Section that points | Points at | What happened | Proof |
 | ---: | --- | --- | --- | --- |
-| 1 | [K.S.A. 32-1008](https://www.ksrevisor.org/statutes/chapters/ch32/032_010_0008.html) | [16 U.S.C. 718](https://uscode.house.gov/us/usc/t16/s718) | **Repealed**<br>*§ 718. Repealed. Pub. L. 109-266, § 10(h) , Aug. 3, 2006 , 120 Stat. 677 Section, act Mar. 16, 1934, ch. 71, § 9 , 48 Stat. 452 , defined subchapter terms. Statutory Notes and Related Subsidiaries Sh.* | [US Code status](https://uscode.house.gov/us/usc/t16/s718) |
+| 1 | [K.S.A. 32-1008](https://www.ksrevisor.org/statutes/chapters/ch32/032_010_0008.html) | [16 U.S.C. 718](https://uscode.house.gov/us/usc/t16/s718) | **Repealed**<br>*§ 718. Repealed. Pub. L. 109-266, § 10(h) , Aug.* | [US Code status](https://uscode.house.gov/us/usc/t16/s718) |
 

@@ -12,7 +12,7 @@ Download: [or.csv](csv/or.csv) (opens in any spreadsheet).
 
 | # | Section that points | Points at | What happened | Proof |
 | ---: | --- | --- | --- | --- |
-| 1 | ORS 166.355 | ORS 166.055 | **Not in the official code** | [official source](https://www.oregonlegislature.gov/bills_laws/ors/ors166.html) |
+| 1 | ORS 166.355 | ORS 166.055 | **Not in the official code** | [official source (no such section)](https://www.oregonlegislature.gov/bills_laws/ors/ors166.html) |
 | 2 | ORS 166.355 | ORS 348.282 | **Repealed**<br>*348.282 [2005 c.831 §8; 2009 c.41 §17; 2011 c.637 §152; 2013 c.747 §95; 2013 c.768 §31; repealed by 2019 c.384 §27].* | [official source](https://www.oregonlegislature.gov/bills_laws/ors/ors348.html) |
 | 3 | ORS 285C.050 | ORS 285C.080 | **Repealed**<br>*285C.080 [Formerly 285B.653; 2005 c.704 §§2,2a; 2012 c.71 §1; repealed by 2015 c.648 §25].* | [official source](https://www.oregonlegislature.gov/bills_laws/ors/ors285C.html) |
 | 4 | ORS 343.533 | ORS 339.185 | **Repealed**<br>*339.185 [1971 c.402 §3; 1973 c.327 §2; 1979 c.836 §1; 1983 c.731 §8; 1985 c.523 §1; 1987 c.318 §1; 1987 c.533 §2; 1989 c.620 §3; 1991 c.795 §10; repealed by 1991 c.780 §30].* | [official source](https://www.oregonlegislature.gov/bills_laws/ors/ors339.html) |
@@ -21,8 +21,8 @@ Download: [or.csv](csv/or.csv) (opens in any spreadsheet).
 | 7 | ORS 414.654 | ORS 414.746 | **Repealed**<br>*414.746 [2009 c.867 §15; 2009 c.828 §49; 2011 c.602 §48; 2013 c.608 §11; repealed by 2013 c.608 §12].* | [official source](https://www.oregonlegislature.gov/bills_laws/ors/ors414.html) |
 | 8 | ORS 477.855 | ORS 477.027 | **Repealed**<br>*477.027 [1997 c.429 §10; 2007 c.30 §3; 2021 c.592 §33; 2023 c.611 §2; repealed by 2025 c.590 §1].* | [official source](https://www.oregonlegislature.gov/bills_laws/ors/ors477.html) |
 | 9 | ORS 479.540 | ORS 443.580 | **Repealed**<br>*443.580 [1983 c.293 §1; 1989 c.224 §100; repealed by 1989 c.564 §12].* | [official source](https://www.oregonlegislature.gov/bills_laws/ors/ors443.html) |
-| 10 | ORS 537.575 | ORS 537.530 | **Not in the official code**<br>*537.530 [Repealed by 1955 c.708 §38].* | [official source](https://www.oregonlegislature.gov/bills_laws/ors/ors537.html) |
-| 11 | ORS 537.575 | ORS 537.570 | **Not in the official code**<br>*537.570 [Repealed by 1955 c.708 §38].* | [official source](https://www.oregonlegislature.gov/bills_laws/ors/ors537.html) |
+| 10 | ORS 537.575 | ORS 537.530 | **Not in the official code**<br>*537.530 [Repealed by 1955 c.708 §38].* | [official source (no such section)](https://www.oregonlegislature.gov/bills_laws/ors/ors537.html) |
+| 11 | ORS 537.575 | ORS 537.570 | **Not in the official code**<br>*537.570 [Repealed by 1955 c.708 §38].* | [official source (no such section)](https://www.oregonlegislature.gov/bills_laws/ors/ors537.html) |
 | 12 | ORS 537.575 | ORS 537.590 | **Repealed**<br>*537.590 [Repealed by 1955 c.708 §38].* | [official source](https://www.oregonlegislature.gov/bills_laws/ors/ors537.html) |
 | 13 | ORS 537.665 | ORS 468B.185 | **Moved** to ORS 468B.190<br>*468B.185 [Formerly 468.699; 1995 c.690 §8; renumbered 468B.190 in 1995].* | [official source](https://www.oregonlegislature.gov/bills_laws/ors/ors468B.html) |
 | 14 | ORS 545.141 | ORS 254.407 | **Repealed**<br>*254.407 [1989 c.666 §2; repealed by 1993 c.713 §43].* | [official source](https://www.oregonlegislature.gov/bills_laws/ors/ors254.html) |
@@ -30,7 +30,7 @@ Download: [or.csv](csv/or.csv) (opens in any spreadsheet).
 | 16 | ORS 545.502 | ORS 18.582 | **Repealed**<br>*18.582 [Formerly 23.560; repealed by 2005 c.542 §73].* | [official source](https://www.oregonlegislature.gov/bills_laws/ors/ors018.html) |
 | 17 | ORS 561.400 | ORS 278.110 | **Repealed**<br>*278.110 [1975 c.609 §4; 1981 c.109 §13; repealed by 1985 c.731 §32].* | [official source](https://www.oregonlegislature.gov/bills_laws/ors/ors278.html) |
 | 18 | ORS 701.501 | ORS 701.126 | **Repealed**<br>*701.126 [2007 c.648 §2; repealed by 2013 c.718 §6].* | [official source](https://www.oregonlegislature.gov/bills_laws/ors/ors701.html) |
-| 19 | ORS 701.529 | ORS 703.532 | **Not in the official code** | [official source](https://www.oregonlegislature.gov/bills_laws/ors/ors703.html) |
+| 19 | ORS 701.529 | ORS 703.532 | **Not in the official code** | [official source (no such section)](https://www.oregonlegislature.gov/bills_laws/ors/ors703.html) |
 
 ## References from Oregon's code to the US Code (1)
 

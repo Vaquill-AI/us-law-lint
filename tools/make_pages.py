@@ -103,19 +103,23 @@ def clean_quote(q):
         q = re.sub(r"(^|[.!?]\s+)([a-z])", lambda m: m.group(1) + m.group(2).upper(), q)
         q = re.sub(r"\b(act|january|february|march|april|may|june|july|august|september|october|november|december)\b",
                    lambda m: m.group(1).capitalize(), q)
+    clipped = not re.search(r"[.;:)\]]$", q.strip())
     q = q.strip(" .;,")
     if not q:
         return ""
     if q[0].islower() and " " in q:
         q = "..." + q.split(" ", 1)[1]
-    q += "."
+    q += "..." if clipped else "."
     first = re.match(r"(.{40,}?[.;])\s", q)
     if first and len(q) > 200:
         q = first.group(1)
     return q
 
 
-def usc_url(cite):
+def usc_url(cite, quote=None):
+    rng = re.match(r"/us/usc/t(\d+)/s([0-9A-Za-z\-]+)\.\.\.", str(quote or ""))
+    if rng:
+        return f"https://uscode.house.gov/us/usc/t{rng.group(1)}/s{rng.group(2)}"
     m = re.search(r"(\d+)\s+U\.?S\.?C\.?\s*(?:§+\s*)?([0-9A-Za-z\-\.]+)", cite or "")
     if not m:
         return None
@@ -124,6 +128,9 @@ def usc_url(cite):
 
 
 def cfr_url(cite):
+    app = re.search(r"(\d+)\s+CFR\s+Appendix\b.*?\bPart\s+([0-9A-Za-z]+)", cite or "", re.I)
+    if app:
+        return f"https://www.ecfr.gov/current/title-{app.group(1)}/part-{app.group(2)}"
     m = re.search(r"(\d+)\s+CFR\s+(?:part\s+)?([0-9A-Za-z\-\.]+)", cite or "")
     if not m:
         return None
@@ -138,12 +145,25 @@ def link(text, url):
     return f"[{esc(text)}]({url})" if url else esc(text)
 
 
+def dest_citation(r):
+    """Turn 'section 5304 of this title' or 'section 20310 of Title 52, ...' into a US Code citation."""
+    d = (r.get("destination") or "").strip()
+    m = re.fullmatch(r"section (\S+) of Title (\d+)\b.*", d)
+    if m:
+        return f"{m.group(2)} U.S.C. {m.group(1)}"
+    m = re.fullmatch(r"section (\S+) of this title", d)
+    t = re.match(r"(\d+) U\.S\.C\.", r["target_citation"])
+    if m and t:
+        return f"{t.group(1)} U.S.C. {m.group(1)}"
+    return d
+
+
 def what_happened(r):
     lab = r["label"]
     if lab == "repealed":
         s = "**Repealed**"
     elif lab == "moved":
-        d = r.get("destination") or ""
+        d = dest_citation(r)
         s = f"**Moved** to {link(d, usc_url(d) or cfr_url(d))}"
     elif lab == "removed_reserved":
         s = "**Removed** (shown as [Reserved])"
@@ -166,10 +186,16 @@ def citing_cell(r):
     return esc(c)
 
 
+# Targets with no official page of their own: the proof is the official file or the part page.
+NO_PAGE = {"22 U.S.C. 1201", "40 CFR 1508.25"}
+
+
 def target_cell(r):
     t = r["target_citation"]
+    if r["label"] == "absent" or t in NO_PAGE:
+        return esc(t)
     if "U.S.C" in t:
-        return link(t, usc_url(t))
+        return link(t, usc_url(t, r.get("evidence_quote")))
     if "CFR" in t:
         return link(t, cfr_url(t))
     return esc(t)
@@ -177,10 +203,17 @@ def target_cell(r):
 
 def proof_cell(r):
     if r["family"] == "state_to_usc":
-        return link("US Code status", usc_url(r["target_citation"]) or r.get("target_official_url"))
+        return link("US Code status", usc_url(r["target_citation"], r.get("evidence_quote")) or r.get("target_official_url"))
     url = r.get("official_url")
     if r["family"] == "usc":
-        url = usc_url(r["target_citation"]) or url
+        nb = re.search(r"neighbouring sections (\S+) and", r.get("evidence_quote") or "")
+        if r["label"] == "absent" and nb:
+            t = re.match(r"(\d+)", r["target_citation"]).group(1)
+            return link("official chapter (no such section)", f"https://uscode.house.gov/us/usc/t{t}/s{nb.group(1)}")
+        if r["target_citation"] not in NO_PAGE:
+            url = usc_url(r["target_citation"], r.get("evidence_quote")) or url
+    if r["label"] == "absent":
+        return link("official source (no such section)", url)
     return link("official source", url)
 
 

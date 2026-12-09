@@ -12,8 +12,8 @@ Download: [nv.csv](csv/nv.csv) (opens in any spreadsheet).
 
 | # | Section that points | Points at | What happened | Proof |
 | ---: | --- | --- | --- | --- |
-| 1 | Nev. Rev. Stat. § 127B.340 | Nev. Rev. Stat. § 127E.350 | **Not in the official code** | [official source](https://www.leg.state.nv.us/nrs/nrs-127E.html) |
-| 2 | Nev. Rev. Stat. § 268.09505 | Nev. Rev. Stat. § 244.3502 | **Not in the official code** | [official source](https://www.leg.state.nv.us/nrs/nrs-244.html) |
+| 1 | Nev. Rev. Stat. § 127B.340 | Nev. Rev. Stat. § 127E.350 | **Not in the official code** | [official source (no such section)](https://www.leg.state.nv.us/nrs/nrs-127E.html) |
+| 2 | Nev. Rev. Stat. § 268.09505 | Nev. Rev. Stat. § 244.3502 | **Not in the official code** | [official source (no such section)](https://www.leg.state.nv.us/nrs/nrs-244.html) |
 | 3 | Nev. Rev. Stat. § 678A.660 | Nev. Rev. Stat. § 446.844 | **Repealed**<br>*NRS 446.844 Purchase and use of hemp by operator of food establishment at which food is not prepared or served for immediate consumption.* | [official source](https://www.leg.state.nv.us/nrs/nrs-446.html) |
 
 ## References from Nevada's code to the US Code (1)

@@ -18,9 +18,9 @@ Download: [co.csv](csv/co.csv) (opens in any spreadsheet).
 | 2 | C.R.S. § 15-11-1105 | C.R.S. § 15-11-1102 | **Repealed**<br>*15-11-1102. Statutory rule against perpetuities - applicability - repeal. (Repealed).* | [official source](https://olls.info/crs/crs2026-title-15.docx) |
 | 3 | C.R.S. § 22-11-204 | C.R.S. § 23-5-145.6 | **Repealed**<br>*23-5-145.6. Opportunities for credential attainment - fund - report - definitions - repeal. (Repealed).* | [official source](https://olls.info/crs/crs2026-title-23.docx) |
 | 4 | C.R.S. § 22-7-1015.5 | C.R.S. § 23-3.3-1007 | **Repealed**<br>*23-3.3-1007. Student aid applications completion grant program - created - applications - rules - definitions - repeal. (Repealed).* | [official source](https://olls.info/crs/crs2026-title-23.docx) |
-| 5 | C.R.S. § 24-32-3706 | C.R.S. § 29-32-3705 | **Not in the official code** | [official source](https://olls.info/crs/crs2026-title-29.docx) |
-| 6 | C.R.S. § 24-33.5-1614 | C.R.S. § 24-33.7-716 | **Not in the official code** | [official source](https://olls.info/crs/crs2026-title-24.docx) |
-| 7 | C.R.S. § 24-48.5-317 | C.R.S. § 25-75-229 | **Not in the official code** | [official source](https://olls.info/crs/crs2026-title-25.docx) |
+| 5 | C.R.S. § 24-32-3706 | C.R.S. § 29-32-3705 | **Not in the official code** | [official source (no such section)](https://olls.info/crs/crs2026-title-29.docx) |
+| 6 | C.R.S. § 24-33.5-1614 | C.R.S. § 24-33.7-716 | **Not in the official code** | [official source (no such section)](https://olls.info/crs/crs2026-title-24.docx) |
+| 7 | C.R.S. § 24-48.5-317 | C.R.S. § 25-75-229 | **Not in the official code** | [official source (no such section)](https://olls.info/crs/crs2026-title-25.docx) |
 | 8 | C.R.S. § 24-75-226.5 | C.R.S. § 25.5-1-207 | **Repealed**<br>*25.5-1-207. Rural provider access and affordability stimulus grant program - advisory committee - fund - reporting - rules - definitions - repeal. (Repealed).* | [official source](https://olls.info/crs/crs2026-title-25.5.docx) |
 | 9 | C.R.S. § 25-20.5-2001 | C.R.S. § 23-21-901 | **Repealed**<br>*23-21-901. (Repealed).* | [official source](https://olls.info/crs/crs2026-title-23.docx) |
 | 10 | C.R.S. § 25.5-8-105 | C.R.S. § 25.5-5-418 | **Repealed**<br>*25.5-5-418. Primary care provider sustainability fund - creation - use of fund - repeal. (Repealed).* | [official source](https://olls.info/crs/crs2026-title-25.5.docx) |
