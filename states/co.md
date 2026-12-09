@@ -4,7 +4,7 @@
 
 **17 confirmed references** in Colorado's law point at a section that is gone: 14 repealed, 0 moved, 3 not in the official code.
 
-> **Counted in full.** We also checked every reference in Colorado's official code: **109 of 38,793** point at a section that is gone (sample accuracy 29/30). [See every one](full/co.md).
+> **Counted in full.** We also checked every reference in Colorado's official code: **126 of 38,793** point at a section that is gone (sample accuracy 29/30). [See every one](full/co.md).
 
 **How each row was checked:** 17 against the official download of the code.
 

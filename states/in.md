@@ -4,7 +4,7 @@
 
 **11 confirmed references** in Indiana's law point at a section that is gone: 11 repealed, 0 moved, 0 not in the official code.
 
-> **Counted in full.** We also checked every reference in Indiana's official code: **52 of 23,365** point at a section that is gone (sample accuracy 27/30). [See every one](full/in.md).
+> **Counted in full.** We also checked every reference in Indiana's official code: **53 of 23,365** point at a section that is gone (sample accuracy 27/30). [See every one](full/in.md).
 
 **How each row was checked:** 11 against the official chapter or title index, which does not list the target.
 

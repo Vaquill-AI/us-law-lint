@@ -256,6 +256,12 @@ def census(st):
     return out
 
 
+def census_dead(st):
+    """Dead references counted per occurrence, the same unit as the reference total."""
+    f = {"CA": "census_CA.jsonl", "NJ": "census_NJ.jsonl", "IN": "census_IN.jsonl", "CO": "census_CO.jsonl"}[st]
+    return sum(1 for r in read(f) if r["label"] in CENSUS_DEAD[st])
+
+
 def census_totals(st):
     if st in ("CA", "NJ"):
         s = json.loads((DATA / "census_CA_NJ_summary.json").read_text())[st]
@@ -272,7 +278,9 @@ def full_page(st, rows):
     lines = [f"# {name}: every dead reference in the official code", "",
              f"[Back to {name}](../{st.lower()}.md) · [All states](../README.md)", "",
              f"We checked **all {refs:,} references** from one section of {name}'s official code to another.",
-             f"**{len(rows):,}** point at a section that is gone. A random sample of 30 was checked one by one: {prec} correct.", "",
+             f"**{census_dead(st):,}** point at a section that is gone. A random sample of 30 was checked one by one: {prec} correct.",
+             *([f"Some sections cite the same gone target more than once, so the table lists {len(rows):,} distinct pairs."]
+               if len(rows) != census_dead(st) else []), "",
              "Each row gives the citing section, the target, what the official files show, and the words around the reference.", "",
              "| # | Section that points | Points at | Official files show | Words around the reference | Source |",
              "| ---: | --- | --- | --- | --- | --- |"]
@@ -296,7 +304,7 @@ def state_page(st, rows, full_rows):
     if full_rows:
         refs, prec = census_totals(st)
         L += [f"> **Counted in full.** We also checked every reference in {name}'s official code: "
-              f"**{len(full_rows):,} of {refs:,}** point at a section that is gone (sample accuracy {prec}). "
+              f"**{census_dead(st):,} of {refs:,}** point at a section that is gone (sample accuracy {prec}). "
               f"[See every one](full/{st.lower()}.md).", ""]
     L.append("**How each row was checked:** " + "; ".join(f"{n} against {HOW[h]}" for h, n in hows.most_common()) + ".")
     L += ["", f"Download: [{st.lower()}.csv](csv/{st.lower()}.csv) (opens in any spreadsheet).", ""]
@@ -378,7 +386,7 @@ def main():
         if full_rows:
             (sdir / "full" / f"{st.lower()}.md").write_text(full_page(st, full_rows))
         rep, mov, gone = counts(rs)
-        full = f"[{len(full_rows):,} of {census_totals(st)[0]:,}](states/full/{st.lower()}.md)" if full_rows else ""
+        full = f"[{census_dead(st):,} of {census_totals(st)[0]:,}](states/full/{st.lower()}.md)" if full_rows else ""
         table.append((st, len(rs), rep, mov, gone, full))
 
     n_usc, n_cfr = federal_pages(by_st.get("US", []))

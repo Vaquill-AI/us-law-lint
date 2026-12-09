@@ -85,7 +85,7 @@ For example, California's count covers only targets that are missing from the co
 | [Arizona](states/az.md) | 22 | 0 | 0 | 22 |  |
 | [Arkansas](states/ar.md) | 2 | 2 | 0 | 0 |  |
 | [California](states/ca.md) | 25 | 0 | 0 | 25 | [1,269 of 103,397](states/full/ca.md) |
-| [Colorado](states/co.md) | 17 | 14 | 0 | 3 | [109 of 38,793](states/full/co.md) |
+| [Colorado](states/co.md) | 17 | 14 | 0 | 3 | [126 of 38,793](states/full/co.md) |
 | [Connecticut](states/ct.md) | 44 | 44 | 0 | 0 |  |
 | [Delaware](states/de.md) | 20 | 18 | 1 | 1 |  |
 | [District of Columbia](states/dc.md) | 11 | 6 | 1 | 4 |  |
@@ -94,7 +94,7 @@ For example, California's count covers only targets that are missing from the co
 | [Hawaii](states/hi.md) | 14 | 14 | 0 | 0 |  |
 | [Idaho](states/id.md) | 21 | 0 | 1 | 20 |  |
 | [Illinois](states/il.md) | 32 | 28 | 4 | 0 |  |
-| [Indiana](states/in.md) | 11 | 11 | 0 | 0 | [52 of 23,365](states/full/in.md) |
+| [Indiana](states/in.md) | 11 | 11 | 0 | 0 | [53 of 23,365](states/full/in.md) |
 | [Iowa](states/ia.md) | 15 | 15 | 0 | 0 |  |
 | [Kansas](states/ks.md) | 27 | 27 | 0 | 0 |  |
 | [Kentucky](states/ky.md) | 22 | 20 | 2 | 0 |  |

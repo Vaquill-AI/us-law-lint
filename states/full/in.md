@@ -3,7 +3,8 @@
 [Back to Indiana](../in.md) · [All states](../README.md)
 
 We checked **all 23,365 references** from one section of Indiana's official code to another.
-**52** point at a section that is gone. A random sample of 30 was checked one by one: 27/30 correct.
+**53** point at a section that is gone. A random sample of 30 was checked one by one: 27/30 correct.
+Some sections cite the same gone target more than once, so the table lists 52 distinct pairs.
 
 Each row gives the citing section, the target, what the official files show, and the words around the reference.
 

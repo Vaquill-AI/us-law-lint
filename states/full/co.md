@@ -3,7 +3,8 @@
 [Back to Colorado](../co.md) · [All states](../README.md)
 
 We checked **all 38,793 references** from one section of Colorado's official code to another.
-**109** point at a section that is gone. A random sample of 30 was checked one by one: 29/30 correct.
+**126** point at a section that is gone. A random sample of 30 was checked one by one: 29/30 correct.
+Some sections cite the same gone target more than once, so the table lists 109 distinct pairs.
 
 Each row gives the citing section, the target, what the official files show, and the words around the reference.
 

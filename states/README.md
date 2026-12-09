@@ -18,7 +18,7 @@ Click a name to see every reference, the section it points at, and the official 
 | [Arizona](az.md) | 22 | 0 | 0 | 22 |  |
 | [Arkansas](ar.md) | 2 | 2 | 0 | 0 |  |
 | [California](ca.md) | 25 | 0 | 0 | 25 | [1,269 of 103,397](full/ca.md) |
-| [Colorado](co.md) | 17 | 14 | 0 | 3 | [109 of 38,793](full/co.md) |
+| [Colorado](co.md) | 17 | 14 | 0 | 3 | [126 of 38,793](full/co.md) |
 | [Connecticut](ct.md) | 44 | 44 | 0 | 0 |  |
 | [Delaware](de.md) | 20 | 18 | 1 | 1 |  |
 | [District of Columbia](dc.md) | 11 | 6 | 1 | 4 |  |
@@ -27,7 +27,7 @@ Click a name to see every reference, the section it points at, and the official 
 | [Hawaii](hi.md) | 14 | 14 | 0 | 0 |  |
 | [Idaho](id.md) | 21 | 0 | 1 | 20 |  |
 | [Illinois](il.md) | 32 | 28 | 4 | 0 |  |
-| [Indiana](in.md) | 11 | 11 | 0 | 0 | [52 of 23,365](full/in.md) |
+| [Indiana](in.md) | 11 | 11 | 0 | 0 | [53 of 23,365](full/in.md) |
 | [Iowa](ia.md) | 15 | 15 | 0 | 0 |  |
 | [Kansas](ks.md) | 27 | 27 | 0 | 0 |  |
 | [Kentucky](ky.md) | 22 | 20 | 2 | 0 |  |
