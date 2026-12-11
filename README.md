@@ -12,6 +12,8 @@ You only find out when you go and look.
 
 We went and looked, at scale.
 
+*Also on Hugging Face: [vaquill/us-law-lint](https://huggingface.co/datasets/vaquill/us-law-lint).*
+
 *Read the story behind the data: [Dead cross-references in US law: we checked all 50 states](https://www.vaquill.ai/blog/dead-cross-references-in-us-law).*
 
 ## At a glance
@@ -233,6 +235,12 @@ You can open them in a spreadsheet program or any programming language.
 - **Some states have only a few examples** (Arkansas 2, Georgia 3). That reflects how far we got checking them, not how clean their law is.
 - **We check whether a target exists** in the official source. We do not give legal advice.
 - **If you find a row that is wrong**, [open an issue](../../issues) and we will fix it and say so here.
+
+## License
+
+The data is released under [CC BY 4.0](LICENSE).
+Use it for anything, including commercial work, and credit **Vaquill** with a link to this repository or [vaquill.ai](https://www.vaquill.ai).
+The laws themselves are public; the license covers our compilation and labels.
 
 ## Who we are
 
